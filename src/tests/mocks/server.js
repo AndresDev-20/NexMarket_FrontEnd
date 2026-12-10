@@ -170,6 +170,16 @@ export const handlers = [
         chart: [],
         topProducts: [],
         topCategories: [],
+        today: '2026-12-10',
+        overview: {
+          period: 'month', from: '2026-12-01', to: '2026-12-10', previous: { from: '2026-11-01', to: '2026-11-10' }, groupBy: 'day',
+          kpis: { sales: zero, returns: '0.00', credit: '0.00', count: { current: 0, previous: 0, changePct: null }, avgTicket: zero, units: { current: '0.000', previous: '0.000', changePct: null }, netSales: zero, grossProfit: zero, grossMarginPct: null, expenses: zero, netResult: zero },
+          series: [{ key: '2026-12-01', label: '01/12', sales: '0.00', count: 0, avgTicket: '0.00', previous: '0.00', grossProfit: '0.00', netResult: '0.00', previousGrossProfit: '0.00' }],
+          branches: [{ uuid: 'b-1', name: 'Principal', count: 0, total: '0.00' }],
+          topProducts: [],
+          topCategories: [],
+        },
+        ops: { payablesOverdue: null, openSessions: { count: 0, stale: 0 }, counts: null, transfersInTransit: null, purchaseDrafts: null },
       },
     })
   }),

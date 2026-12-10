@@ -157,3 +157,9 @@
     transform: translate(30px, -24px) scale(1.08);
   }
 }
+
+/* Escena de temporada (features/seasons) bajo las ventajas */
+.brand__season {
+  max-width: 360px;
+  margin: var(--nx-space-8) 0 0;
+}

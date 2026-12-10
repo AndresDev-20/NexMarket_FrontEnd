@@ -1,0 +1,315 @@
+/* Temporadas (10/12/2026): guirnalda, partículas, escenas y botón. Solo transform y opacity se animan;
+   con prefers-reduced-motion todo queda quieto (bloque final). */
+
+/* ── Guirnalda ── */
+.garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 3px);
+  height: 34px;
+  pointer-events: none;
+  z-index: 1;
+}
+.garland[data-placement='login'] {
+  position: fixed;
+  top: 0;
+  z-index: 5;
+}
+.garland__wire {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 10px;
+  overflow: visible;
+}
+.garland__wire path {
+  stroke: #4c576a;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.garland[data-placement='login'] .garland__wire path {
+  stroke: #8e99aa;
+}
+.garland__row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-around;
+}
+.garland__item {
+  position: relative;
+  display: block;
+  margin-top: 3px;
+  transform-origin: 50% 0;
+  animation: nx-swing 3.2s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+.garland__item:nth-child(even) {
+  margin-top: 5px;
+  animation-direction: alternate-reverse;
+}
+.garland[data-bunting] .garland__item {
+  margin-top: 1px;
+  animation-duration: 4.5s;
+}
+.garland__item svg {
+  display: block;
+  filter: drop-shadow(0 2px 2px rgb(14 22 38 / 0.18));
+}
+.garland__glow {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0.55;
+  animation: nx-twinkle 1.8s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+.garland[data-still] .garland__item,
+.garland[data-still] .garland__glow {
+  animation: none;
+}
+.garland__wire[data-n='mobile'] {
+  display: none;
+}
+@media (max-width: 760px) {
+  .garland__item:nth-child(n + 13) {
+    display: none;
+  }
+  .garland__wire[data-n='desktop'] {
+    display: none;
+  }
+  .garland__wire[data-n='mobile'] {
+    display: block;
+  }
+}
+
+/* ── Partículas ── */
+.particles {
+  position: fixed;
+  inset: 0 0 0 var(--sidebar, 0);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 50;
+}
+.particle {
+  position: absolute;
+  top: -24px;
+  opacity: 0.75;
+  animation: nx-fall var(--dur) linear infinite;
+  animation-delay: var(--delay);
+  will-change: transform;
+}
+.particle svg {
+  display: block;
+}
+
+/* ── Escena del menú lateral ── */
+.scene {
+  margin: var(--nx-space-2) calc(var(--nx-space-3) * -1) 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(95 168 255 / 0.06), rgb(95 168 255 / 0.12));
+  border: 1px solid rgb(95 168 255 / 0.14);
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sceneTitle {
+  font-family: var(--nx-font-display);
+  font-size: 13px;
+  font-weight: 800;
+  fill: #fff;
+}
+.sceneSub {
+  font-size: 10px;
+  font-weight: 600;
+  fill: #c9d1dd;
+}
+.sceneBig {
+  font-family: var(--nx-font-display);
+  font-size: 30px;
+  font-weight: 800;
+  fill: #f5c542;
+  letter-spacing: 2px;
+}
+
+.tw {
+  animation: nx-twinkle 1.6s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.bob {
+  animation: nx-bob 3s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.sway {
+  transform-origin: var(--o, center);
+  transform-box: view-box;
+  animation: nx-sway 3.4s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.wave {
+  transform-origin: var(--o, center);
+  transform-box: view-box;
+  animation: nx-wave 2.6s ease-in-out infinite alternate;
+}
+.fly {
+  animation: nx-fly 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.rise {
+  animation: nx-rise 4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.burst {
+  transform-origin: var(--o, center);
+  transform-box: view-box;
+  animation: nx-burst 2.4s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.spin {
+  transform-origin: var(--o, center);
+  transform-box: view-box;
+  animation: nx-spin 12s linear infinite;
+}
+
+/* ── Botón de la barra superior ── */
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--nx-radius-md);
+  border: 1px solid var(--nx-border);
+  background: var(--nx-surface);
+  cursor: pointer;
+  transition: transform var(--nx-dur-fast) var(--nx-ease), box-shadow var(--nx-dur-fast) var(--nx-ease);
+}
+.toggle:hover {
+  transform: translateY(-1px) rotate(-6deg);
+  box-shadow: var(--nx-shadow-2);
+}
+.toggle:focus-visible {
+  outline: 2px solid var(--nx-blue-300);
+  outline-offset: 2px;
+}
+.toggle[data-off] {
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+
+@keyframes nx-swing {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+@keyframes nx-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nx-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes nx-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes nx-wave {
+  from {
+    transform: skewY(-2deg) scaleX(0.98);
+  }
+  to {
+    transform: skewY(2deg) scaleX(1);
+  }
+}
+@keyframes nx-fly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(10px, -6px);
+  }
+}
+@keyframes nx-rise {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+@keyframes nx-burst {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes nx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nx-fall {
+  from {
+    transform: translate3d(0, -5vh, 0) rotate(0);
+  }
+  50% {
+    transform: translate3d(var(--sway), 52vh, 0) rotate(calc(var(--spin) / 2));
+  }
+  to {
+    transform: translate3d(0, 110vh, 0) rotate(var(--spin));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland__item,
+  .garland__glow,
+  .tw,
+  .bob,
+  .sway,
+  .wave,
+  .fly,
+  .rise,
+  .burst,
+  .spin {
+    animation: none;
+  }
+  .particles {
+    display: none;
+  }
+}

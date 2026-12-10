@@ -11,6 +11,7 @@ import { formatDateTime } from '../../../lib/format'
 import { toApiError } from '../../../lib/http'
 import { useAuth } from '../AuthContext'
 import { BrandPanel } from '../components/BrandPanel'
+import { Garland } from '../../seasons/Garland'
 import styles from './LoginPage.module.css'
 
 const schema = z.object({
@@ -57,6 +58,7 @@ export function LoginPage() {
 
   return (
     <div className={styles.login}>
+      <Garland placement="login" />
       <BrandPanel />
 
       <main className={styles.login__panel}>

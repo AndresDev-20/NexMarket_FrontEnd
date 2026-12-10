@@ -3,6 +3,7 @@ import { BarChart3, Boxes, ShieldCheck, Wallet } from 'lucide-react'
 import { Logo } from '../../../design-system'
 import { EASE } from '../../../design-system/motion'
 import styles from './BrandPanel.module.css'
+import { SeasonScene } from '../../seasons/SeasonScene'
 
 // Trazas de circuito (rutas ortogonales con esquinas a 45°), inspiradas en el logo.
 const TRACES = [
@@ -81,6 +82,7 @@ export function BrandPanel() {
               </motion.li>
             ))}
           </motion.ul>
+          <SeasonScene className={styles.brand__season} />
         </div>
 
         <p className={styles.brand__foot}>Un producto de Nexoon · Software · Automatizaciones · Inteligencia Artificial</p>

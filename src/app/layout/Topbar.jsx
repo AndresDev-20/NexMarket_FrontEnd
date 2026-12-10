@@ -8,6 +8,8 @@ import { toast } from '../../design-system'
 import { useAuth } from '../../features/auth/AuthContext'
 import { pageTitle } from '../navigation'
 import styles from './Topbar.module.css'
+import { Garland } from '../../features/seasons/Garland'
+import { SeasonToggle } from '../../features/seasons/SeasonToggle'
 
 // El diálogo del PIN trae formularios y validación: se descarga solo cuando se abre.
 const PinDialog = lazy(() => import('../../features/auth/components/PinDialog').then((m) => ({ default: m.PinDialog })))
@@ -67,6 +69,7 @@ export function Topbar({ onOpenMenu, onOpenPalette }) {
 
   return (
     <header className={styles.topbar}>
+      <Garland />
       <div className={styles.topbar__left}>
         <button type="button" className={styles.topbar__menu} onClick={onOpenMenu} aria-label="Abrir menú">
           <MenuIcon size={20} />
@@ -113,6 +116,8 @@ export function Topbar({ onOpenMenu, onOpenPalette }) {
             onSelect={changeCompany}
           />
         )}
+
+        <SeasonToggle menuClass={styles.menu} itemClass={styles.menu__item} labelClass={styles.menu__label} sepClass={styles.menu__sep} />
 
         <Menu.Root>
           <Menu.Trigger className={styles.user} aria-label="Menú de usuario">

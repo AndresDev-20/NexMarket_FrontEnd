@@ -18,4 +18,6 @@ export function canAccess(session, rule = {}) {
 
 export const PLATFORM_ROLES = ['superadmin', 'support']
 /** Seguimiento del desarrollo (§13): plataforma Nexoon y, mientras se construye, el Administrador general. */
+/** Herramientas internas de desarrollo (roadmap y seguimiento de fases): solo en `npm run dev`, nunca en el build de producción. */
+export const DEV_TOOLS = import.meta.env.DEV
 export const DEV_PROGRESS_RULE = { platformRoles: PLATFORM_ROLES, companyRoles: ['company_admin'] }

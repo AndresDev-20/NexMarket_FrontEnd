@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { GuestOnly, RequireAccess, RequireAuth } from '../features/auth/guards'
-import { DEV_PROGRESS_RULE, PLATFORM_ROLES } from '../lib/permissions'
+import { DEV_PROGRESS_RULE, DEV_TOOLS, PLATFORM_ROLES } from '../lib/permissions'
 import { SETTINGS_ACCESS } from '../features/settings/sections'
 import { ACCESS_RULE } from '../features/access/sections'
 import { CATALOG_RULE } from '../features/catalog/sections'
@@ -25,7 +25,8 @@ const ChangePasswordPage = lazyPage(() => import('../features/auth/pages/ChangeP
 const ForgotPasswordPage = lazyPage(() => import('../features/auth/pages/RecoveryPages'), 'ForgotPasswordPage')
 const ResetPasswordPage = lazyPage(() => import('../features/auth/pages/RecoveryPages'), 'ResetPasswordPage')
 const DashboardPage = lazyPage(() => import('../features/dashboard/pages/DashboardPage'), 'DashboardPage')
-const RoadmapPage = lazyPage(() => import('../features/roadmap/pages/RoadmapPage'), 'RoadmapPage')
+// Solo en desarrollo: con import.meta.env.DEV el build de producción ni siquiera incluye la página.
+const RoadmapPage = import.meta.env.DEV ? lazyPage(() => import('../features/roadmap/pages/RoadmapPage'), 'RoadmapPage') : null
 const DesignSystemPage = lazyPage(() => import('../features/design-preview/pages/DesignSystemPage'), 'DesignSystemPage')
 const CompaniesPage = lazyPage(() => import('../features/platform/pages/CompaniesPage'), 'CompaniesPage')
 const settings = () => import('../features/settings/pages/index.js')
@@ -195,7 +196,7 @@ export function AppRoutes() {
             <Route path="pagos" element={<RequireAccess rule={{ permission: 'payables.view' }}>{page(<PaymentsPage />)}</RequireAccess>} />
           </Route>
 
-          <Route path="roadmap" element={<RequireAccess rule={DEV_PROGRESS_RULE}>{page(<RoadmapPage />)}</RequireAccess>} />
+          {DEV_TOOLS && <Route path="roadmap" element={<RequireAccess rule={DEV_PROGRESS_RULE}>{page(<RoadmapPage />)}</RequireAccess>} />}
 
           <Route path="ventas" element={<RequireAccess rule={{ permission: 'sales.view' }}>{page(<SalesLayout />)}</RequireAccess>}>
             <Route index element={page(<SalesPage />)} />

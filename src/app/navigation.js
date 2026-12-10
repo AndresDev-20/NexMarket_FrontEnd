@@ -25,7 +25,7 @@ import {
   Wallet,
   Landmark,
 } from 'lucide-react'
-import { DEV_PROGRESS_RULE, PLATFORM_ROLES } from '../lib/permissions'
+import { DEV_PROGRESS_RULE, DEV_TOOLS, PLATFORM_ROLES } from '../lib/permissions'
 import { SETTINGS_ACCESS } from '../features/settings/sections'
 import { ACCESS_RULE } from '../features/access/sections'
 import { CATALOG_RULE } from '../features/catalog/sections'
@@ -44,8 +44,8 @@ export const NAVIGATION = [
     group: 'General',
     items: [
       { label: 'Inicio', to: '/', icon: LayoutDashboard, end: true },
-      // Temporal hasta terminar el proyecto (decisión del usuario 04/12/2026)
-      { label: 'Roadmap del proyecto', to: '/roadmap', icon: Map, access: DEV_PROGRESS_RULE },
+      // Solo en desarrollo (decisión del usuario 10/12/2026): en producción no se muestra
+      ...(DEV_TOOLS ? [{ label: 'Roadmap del proyecto', to: '/roadmap', icon: Map, access: DEV_PROGRESS_RULE }] : []),
     ],
   },
   {
@@ -126,7 +126,7 @@ const PAGE_TITLES = [
   ['/reportes', 'Reportes'],
   ['/auditoria', 'Auditoría'],
   ['/plataforma/empresas', 'Empresas'],
-  ['/roadmap', 'Roadmap del proyecto'],
+  ...(DEV_TOOLS ? [['/roadmap', 'Roadmap del proyecto']] : []),
   ['/sistema-diseno', 'Sistema de diseño'],
   ['/cambiar-clave', 'Cambiar contraseña'],
 ]

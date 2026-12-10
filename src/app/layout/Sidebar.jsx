@@ -8,6 +8,7 @@ import { useAuth } from '../../features/auth/AuthContext'
 import { visibleNavigation } from '../navigation'
 import { usePendingOrdersCount } from '../../features/orders/api/orders.api'
 import styles from './Sidebar.module.css'
+import { SeasonScene } from '../../features/seasons/SeasonScene'
 
 /** Contador en vivo de pedidos esperando en la caja (misma consulta que el aviso con sonido de AppLayout). */
 function OrdersBadge({ collapsed }) {
@@ -104,6 +105,8 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onCloseMobil
             </div>
           ))}
         </nav>
+
+        {!collapsed && <SeasonScene />}
 
         <div className={styles.sidebar__footer}>
           <div className={styles.account}>

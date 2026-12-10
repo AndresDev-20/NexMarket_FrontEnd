@@ -34,12 +34,12 @@ describe('sesión y rutas protegidas', () => {
     renderApp('/login')
     await loginAs(USERS.admin)
     expect(await screen.findByRole('heading', { name: /, Laura$/ })).toBeInTheDocument()
-    expect(screen.getByText(/Este es el resumen de Cacharrería Demo · sucursal Principal/)).toBeInTheDocument()
-    // Datos reales (F15): ventas, utilidad y resultado separados; sin ventas, estados vacíos en vez de cifras inventadas
-    expect(await screen.findByText('Ventas de hoy')).toBeInTheDocument()
-    expect(screen.getByText('Utilidad bruta del mes')).toBeInTheDocument()
+    expect(screen.getByText('Cacharrería Demo')).toBeInTheDocument()
+    // Datos reales (F15 + nuevo Inicio): ventas, utilidad y resultado separados; sin ventas, estados vacíos en vez de cifras inventadas
+    expect(await screen.findByText('Ventas totales')).toBeInTheDocument()
+    expect(screen.getAllByText('Utilidad bruta').length).toBeGreaterThan(0)
     expect(screen.getByText('Resultado neto estimado')).toBeInTheDocument()
-    expect(screen.getByText('Aún no hay ventas en estos días')).toBeInTheDocument()
+    expect(screen.getByText('Aún no hay ventas en este periodo')).toBeInTheDocument()
     expect(screen.getByText('Todas las cajas están cerradas')).toBeInTheDocument()
   })
 

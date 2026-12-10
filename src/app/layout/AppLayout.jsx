@@ -9,6 +9,7 @@ import { Topbar } from './Topbar'
 import { CommandPalette } from './CommandPalette'
 import { SupportBanner } from './SupportBanner'
 import { OrdersWatcher } from './OrdersWatcher'
+import { Particles } from '../../features/seasons/Particles'
 import styles from './AppLayout.module.css'
 
 export function AppLayout() {
@@ -67,6 +68,7 @@ function Shell() {
           </motion.div>
         </main>
       </div>
+      <Particles />
       {can({ permission: 'orders.charge' }) && <OrdersWatcher />}
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
     </div>
