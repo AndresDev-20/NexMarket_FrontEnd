@@ -383,32 +383,67 @@
   }
 }
 
-/* Logotipo como enlace: abre el sistema en otra pestaña */
+/* Logotipo como enlace: abre el sistema en otra pestaña.
+   El logo oscuro se funde con el fondo (mix-blend), así que el enlace NO lleva transform, filter ni opacity:
+   cualquiera de esos lo aislaría y dejaría ver el recuadro del SVG. El efecto va en un halo y una flecha aparte. */
 .sidebar__logo {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  border-radius: var(--nx-radius-sm, 6px);
-  padding: 2px;
-  margin: -2px;
+  gap: 6px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: transform var(--nx-dur-base, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1),
-    filter var(--nx-dur-base, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
 }
-.sidebar__logo:hover {
-  transform: scale(1.04);
-  filter: drop-shadow(0 0 10px rgba(95, 168, 255, 0.55));
+.sidebar__logo::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 22px;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--nx-blue-500, #2f7bff) 25%, var(--nx-blue-300, #5fa8ff) 75%, transparent);
+  box-shadow: 0 0 8px rgba(95, 168, 255, 0.7);
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  transition: opacity var(--nx-dur-slow, 320ms) cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform var(--nx-dur-slow, 320ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
 }
-.sidebar__logo:active {
-  transform: scale(0.98);
+.sidebar--collapsed .sidebar__logo::before {
+  right: 2px;
 }
-.sidebar__logo:focus-visible {
-  outline: 2px solid var(--nx-blue-300, #5fa8ff);
-  outline-offset: 3px;
+.sidebar__logo:hover::before,
+.sidebar__logo:focus-visible::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.sidebar__logoArrow {
+  color: var(--nx-blue-300, #5fa8ff);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity var(--nx-dur-base, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform var(--nx-dur-base, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sidebar__logo:hover .sidebar__logoArrow,
+.sidebar__logo:focus-visible .sidebar__logoArrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+.sidebar__logo:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -6px -8px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px var(--nx-blue-300, #5fa8ff);
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .sidebar__logo,
-  .sidebar__logo:hover {
-    transition: none;
-    transform: none;
+  .sidebar__logo::before,
+  .sidebar__logoArrow {
+    transition: opacity var(--nx-dur-fast, 120ms) linear;
+    transform: none !important;
   }
 }

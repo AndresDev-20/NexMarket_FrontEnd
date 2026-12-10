@@ -1,6 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronsLeft, ChevronsRight, Search, X } from 'lucide-react'
+import { ArrowUpRight, ChevronsLeft, ChevronsRight, Search, X } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { initials } from '../../lib/format'
 import { Logo, Tooltip } from '../../design-system'
@@ -85,6 +85,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onCloseMobil
           <Tooltip content="Abrir NexMarket en otra pestaña" side="right">
             <a className={styles.sidebar__logo} href="/" target="_blank" rel="noopener" aria-label="Abrir NexMarket en otra pestaña">
               {collapsed ? <Logo variant="mark" height={34} alt="" /> : <Logo variant="horizontal-dark" height={30} alt="" />}
+              {!collapsed && <ArrowUpRight className={styles.sidebar__logoArrow} size={14} aria-hidden="true" />}
             </a>
           </Tooltip>
           <button type="button" className={styles.sidebar__closeMobile} onClick={onCloseMobile} aria-label="Cerrar menú">
