@@ -19,3 +19,8 @@ export const useUpdatePlatformCompany = () =>
     invalidate: [platformKeys.companies],
     success: (c) => (c.status === 'suspended' ? `${c.legalName} quedó suspendida` : `${c.legalName} actualizada`),
   })
+
+/** Uso del servidor (Nexoon › Servidor). `refresh` vuelve a medir en el backend (si no, usa lo medido hace < 5 min). */
+export const useServerUsage = () =>
+  useQuery({ queryKey: ['platform', 'server'], queryFn: () => http.get('/platform/server').then((r) => r.data.data), refetchInterval: 60_000 })
+export const fetchServerUsageFresh = () => http.get('/platform/server', { params: { refresh: 1 } }).then((r) => r.data.data)

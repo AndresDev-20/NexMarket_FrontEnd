@@ -24,6 +24,8 @@ import {
   Users,
   Wallet,
   Landmark,
+  PartyPopper,
+  Server,
 } from 'lucide-react'
 import { DEV_PROGRESS_RULE, DEV_TOOLS, PLATFORM_ROLES } from '../lib/permissions'
 import { SETTINGS_ACCESS } from '../features/settings/sections'
@@ -93,6 +95,8 @@ export const NAVIGATION = [
     access: { platformRoles: PLATFORM_ROLES },
     items: [
       { label: 'Empresas', to: '/plataforma/empresas', icon: Building2, access: { platformRoles: PLATFORM_ROLES } },
+      { label: 'Servidor', to: '/plataforma/servidor', icon: Server, access: { platformRoles: PLATFORM_ROLES } },
+      { label: 'Temporadas', to: '/plataforma/temporadas', icon: PartyPopper, access: { platformRoles: PLATFORM_ROLES } },
       { label: 'Sistema de diseño', to: '/sistema-diseno', icon: Palette, access: { platformRoles: PLATFORM_ROLES } },
     ],
   },
@@ -126,6 +130,8 @@ const PAGE_TITLES = [
   ['/reportes', 'Reportes'],
   ['/auditoria', 'Auditoría'],
   ['/plataforma/empresas', 'Empresas'],
+  ['/plataforma/servidor', 'Servidor'],
+  ['/plataforma/temporadas', 'Temporadas'],
   ...(DEV_TOOLS ? [['/roadmap', 'Roadmap del proyecto']] : []),
   ['/sistema-diseno', 'Sistema de diseño'],
   ['/cambiar-clave', 'Cambiar contraseña'],

@@ -5,6 +5,8 @@ import styles from './Seasons.module.css'
 
 const COUNT = 26
 const MOBILE = 12
+// Adornos que brillan; las luces se encienden en secuencia (efecto de carrera)
+const GLOWS = ['bulb', 'star', 'firework', 'pumpkin', 'heart', 'balloon']
 // Cable con una curva por adorno (en celular se muestran menos adornos)
 const wire = (n, bunting) => Array.from({ length: n }, (_, i) => `${i === 0 ? 'M0,1' : ''} Q${i * 10 + 5},${bunting ? 4 : 7} ${i * 10 + 10},1`).join(' ')
 
@@ -27,7 +29,7 @@ export function Garland({ placement = 'topbar' }) {
           return (
             <span key={i} className={styles.garland__item} style={{ '--i': i, '--d': `${(i % 5) * 0.37}s` }}>
               <Glyph kind={kind} color={season.colors[ci % season.colors.length]} size={bunting ? 18 : 20} />
-              {season.id === 'christmas' && kind === 'bulb' && <span className={styles.garland__glow} style={{ background: season.colors[ci % season.colors.length] }} />}
+              {GLOWS.includes(kind) && <span className={styles.garland__glow} data-kind={kind} style={{ background: season.colors[ci % season.colors.length] }} />}
             </span>
           )
         })}

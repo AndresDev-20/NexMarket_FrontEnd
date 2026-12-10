@@ -18,6 +18,7 @@ import { num, pct, qty } from '../../reports/labels'
 import { StatCard, OpsCard } from '../components/StatCard'
 import { PeriodBar } from '../components/PeriodBar'
 import { BranchDonut } from '../components/BranchDonut'
+import { SeasonBackdrop } from '../../seasons/SeasonBackdrop'
 import styles from './DashboardPage.module.css'
 import d$ from '../components/Dash.module.css'
 
@@ -260,6 +261,7 @@ export function DashboardPage() {
 
   return (
     <div className={styles.dashboard}>
+      <SeasonBackdrop />
       <motion.header className={d$.head} variants={fadeUp} initial="initial" animate="animate">
         <div className={d$.head__text}>
           <h1 className={d$.head__title}>

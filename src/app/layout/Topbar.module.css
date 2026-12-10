@@ -286,3 +286,8 @@
   background: var(--nx-warning-soft);
   border: 1px solid rgb(245 158 11 / 0.35);
 }
+
+/* Tono suave de la temporada (lo pone SeasonProvider en :root) */
+:global(:root[data-season]) .topbar {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--nx-season-1) 9%, transparent), transparent 45%, color-mix(in srgb, var(--nx-season-2) 8%, transparent));
+}

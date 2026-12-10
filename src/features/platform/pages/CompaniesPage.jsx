@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import * as Menu from '@radix-ui/react-dropdown-menu'
-import { Building2, Check, Copy, KeyRound, LifeBuoy, MoreHorizontal, Pause, Play, Plus } from 'lucide-react'
+import { Building2, Check, Copy, KeyRound, LifeBuoy, MoreHorizontal, Pause, Pencil, Play, Plus } from 'lucide-react'
 import { Badge, Button, ConfirmDialog, DataTable, Modal, PageHeader, toast } from '../../../design-system'
 import { toApiError } from '../../../lib/http'
 import { useAuth } from '../../auth/AuthContext'
 import { formatIdentification } from '../../settings/labels'
 import { usePlans, usePlatformCompanies, useUpdatePlatformCompany } from '../api/platform.api'
 import { CreateCompanyStudio } from '../components/CreateCompanyStudio'
+import { EditCompanyStudio } from '../components/EditCompanyStudio'
 import styles from './CompaniesPage.module.css'
 
 /** Muestra la contraseña temporal UNA sola vez, con botón para copiarla. */
@@ -52,7 +53,7 @@ function TemporaryPasswordModal({ result, onClose }) {
   )
 }
 
-function RowMenu({ company, plans, onSuspend, onActivate, onPlan, onSupport, canEdit }) {
+function RowMenu({ company, plans, onEdit, onSuspend, onActivate, onPlan, onSupport, canEdit }) {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
@@ -62,6 +63,11 @@ function RowMenu({ company, plans, onSuspend, onActivate, onPlan, onSupport, can
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Content className={styles.menu} align="end" sideOffset={6}>
+          {canEdit && (
+            <Menu.Item className={styles.menu__item} onSelect={() => onEdit(company)}>
+              <Pencil size={15} /> Editar empresa
+            </Menu.Item>
+          )}
           <Menu.Item className={styles.menu__item} disabled={company.status !== 'active'} onSelect={() => onSupport(company)}>
             <LifeBuoy size={15} /> Entrar como soporte
           </Menu.Item>
@@ -102,6 +108,7 @@ export function CompaniesPage() {
   const [creating, setCreating] = useState(false)
   const [created, setCreated] = useState(null)
   const [suspending, setSuspending] = useState(null)
+  const [editing, setEditing] = useState(null)
 
   const columns = useMemo(
     () => [
@@ -151,6 +158,7 @@ export function CompaniesPage() {
             company={row.original}
             plans={plans.data ?? []}
             canEdit={canEdit}
+            onEdit={setEditing}
             onSuspend={setSuspending}
             onActivate={(c) => mutate({ uuid: c.uuid, status: 'active' })}
             onPlan={(c, p) => mutate({ uuid: c.uuid, planCode: p.code })}
@@ -186,6 +194,7 @@ export function CompaniesPage() {
         emptyTitle="Aún no hay empresas"
         emptyDescription="Crea la primera empresa cliente con el botón Nueva empresa."
       />
+      <EditCompanyStudio key={editing?.uuid ?? 'none'} company={editing} onOpenChange={(o) => !o && setEditing(null)} />
       <CreateCompanyStudio open={creating} onOpenChange={setCreating} onCreated={setCreated} />
       <TemporaryPasswordModal result={created} onClose={() => setCreated(null)} />
       <ConfirmDialog

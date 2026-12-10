@@ -1,0 +1,699 @@
+/* Banner de temporada (Inicio) y tarjetas de la galería de Nexoon › Temporadas. Solo transform/opacity. */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  min-height: 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  box-shadow: 0 18px 40px -22px rgb(5 10 24 / 0.55);
+  background: var(--bg);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(60% 90% at 0% 0%, rgb(255 255 255 / 0.14), transparent 60%);
+}
+.hero[data-tone='light'] {
+  color: var(--ink);
+}
+.hero__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--nx-space-2);
+  padding: var(--nx-space-6) var(--nx-space-6) var(--nx-space-6) var(--nx-space-8);
+}
+.hero__chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  font-size: var(--nx-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(6px);
+}
+.hero[data-tone='light'] .hero__chip {
+  background: rgb(255 255 255 / 0.6);
+  border-color: rgb(255 255 255 / 0.9);
+}
+.hero__title {
+  margin: 0;
+  font-family: var(--nx-font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.25);
+}
+.hero[data-tone='light'] .hero__title {
+  text-shadow: none;
+  background: linear-gradient(90deg, var(--ink), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero__msg {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--nx-text-sm);
+  line-height: 1.5;
+  opacity: 0.88;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nx-space-2);
+  margin-top: var(--nx-space-2);
+}
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.16);
+  color: inherit;
+  font: inherit;
+  font-size: var(--nx-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform var(--nx-dur-fast) var(--nx-ease), background var(--nx-dur-fast) var(--nx-ease);
+}
+.hero__btn:hover {
+  transform: translateY(-1px);
+  background: rgb(255 255 255 / 0.26);
+}
+.hero__btn:focus-visible {
+  outline: 2px solid var(--nx-blue-300);
+  outline-offset: 2px;
+}
+.hero[data-tone='light'] .hero__btn {
+  background: rgb(255 255 255 / 0.7);
+  border-color: rgb(255 255 255 / 0.95);
+}
+.hero__btnIcon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: hx-eq 0.9s ease-in-out infinite;
+}
+.eq i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.eq i:nth-child(3) {
+  animation-delay: 0.45s;
+}
+.hero__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+}
+.hero__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: rgb(0 0 0 / 0.22);
+  color: #fff;
+  cursor: pointer;
+  transition: transform var(--nx-dur-fast) var(--nx-ease), background var(--nx-dur-fast) var(--nx-ease);
+}
+.hero__close:hover {
+  transform: rotate(90deg);
+  background: rgb(0 0 0 / 0.38);
+}
+
+/* Fondos por temporada */
+:is(.hero, .thumb)[data-season='christmas'] {
+  --bg: radial-gradient(80% 120% at 80% 10%, #1e3a8a 0%, transparent 60%), linear-gradient(160deg, #0b1538, #0a1228 55%, #111c44);
+  --accent: #dc2626;
+}
+:is(.hero, .thumb)[data-season='newyear'] {
+  --bg: radial-gradient(70% 120% at 70% 0%, #312e81 0%, transparent 65%), linear-gradient(160deg, #050a18, #1e1b4b);
+  --accent: #d4a017;
+}
+:is(.hero, .thumb)[data-season='halloween'] {
+  --bg: radial-gradient(60% 100% at 78% 25%, #9a3412 0%, transparent 60%), linear-gradient(170deg, #1e0b3a, #3b0764 60%, #2e1065);
+  --accent: #f97316;
+}
+:is(.hero, .thumb)[data-season='independence'] {
+  --bg: radial-gradient(70% 120% at 85% 0%, rgb(252 209 22 / 0.35) 0%, transparent 55%), linear-gradient(160deg, #003893, #0b3fd9 70%, #1e40af);
+  --accent: #ce1126;
+}
+:is(.hero, .thumb)[data-season='father'] {
+  --bg: radial-gradient(70% 120% at 80% 10%, #1e6bff 0%, transparent 60%), linear-gradient(160deg, #0a1228, #121c38 60%, #0b3fd9);
+  --accent: #1e6bff;
+}
+:is(.hero, .thumb)[data-season='valentine'] {
+  --bg: radial-gradient(70% 120% at 80% 30%, #fda4af 0%, transparent 60%), linear-gradient(160deg, #fff1f2, #ffe4e6 50%, #fbcfe8);
+  --ink: #881337;
+  --accent: #e11d48;
+}
+:is(.hero, .thumb)[data-season='friendship'] {
+  --bg: radial-gradient(70% 120% at 85% 20%, #fbcfe8 0%, transparent 60%), linear-gradient(160deg, #fdf2f8, #ffe4e6 55%, #e0e7ff);
+  --ink: #831843;
+  --accent: #db2777;
+}
+:is(.hero, .thumb)[data-season='mother'] {
+  --bg: radial-gradient(70% 120% at 80% 30%, #f5d0fe 0%, transparent 60%), linear-gradient(160deg, #fdf2f8, #fce7f3 50%, #f3e8ff);
+  --ink: #701a75;
+  --accent: #c026d3;
+}
+:is(.hero, .thumb)[data-season='kids'] {
+  --bg: linear-gradient(180deg, #38bdf8, #7dd3fc 55%, #bae6fd);
+  --ink: #0c4a6e;
+  --accent: #f59e0b;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero__art {
+    order: -1;
+    min-height: 150px;
+    max-height: 170px;
+  }
+  .hero__text {
+    padding: var(--nx-space-4) var(--nx-space-5) var(--nx-space-5);
+  }
+}
+
+/* ── Animaciones de las ilustraciones ── */
+.twinkle {
+  animation: hx-twinkle 2.2s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.snow {
+  animation: hx-fall var(--t, 7s) linear infinite;
+  animation-delay: var(--d, 0s);
+}
+.sleigh {
+  animation: hx-sleigh 16s linear infinite;
+}
+.gallop {
+  animation: hx-gallop 0.5s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.smoke {
+  animation: hx-smoke 3.5s ease-out infinite;
+}
+.flicker {
+  animation: hx-flicker 3s steps(1) infinite;
+  animation-delay: var(--d, 0s);
+}
+.chase {
+  animation: hx-chase 1.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.hop {
+  animation: hx-hop 2.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.burst {
+  transform-box: view-box;
+  transform-origin: var(--o, center);
+  animation: hx-burst 3s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.toastL,
+.toastR {
+  transform-box: view-box;
+  transform-origin: var(--o, center);
+  animation: hx-toastL 2.8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.toastR {
+  animation-name: hx-toastR;
+}
+.pop {
+  animation: hx-pop 1.8s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.year {
+  font-family: var(--nx-font-display);
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  fill: #f5c542;
+  animation: hx-twinkle 1.8s ease-in-out infinite alternate;
+}
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hx-glow 2.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.float {
+  animation: hx-float 4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.bat {
+  animation: hx-bat 6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.spider {
+  animation: hx-spider 5s ease-in-out infinite;
+}
+.flag {
+  transform-box: view-box;
+  transform-origin: var(--o, center);
+  animation: hx-flag 2.8s ease-in-out infinite alternate;
+}
+.pennant,
+.sway,
+.bloom {
+  transform-box: view-box;
+  transform-origin: var(--o, center);
+  animation: hx-sway 2.6s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+.floatUp {
+  animation: hx-floatUp var(--t, 8s) ease-in infinite;
+  animation-delay: var(--d, 0s);
+  opacity: 0;
+}
+.beat {
+  transform-box: view-box;
+  transform-origin: var(--o, center);
+  animation: hx-beat 1.6s ease-in-out infinite;
+}
+.butterfly {
+  animation: hx-butterfly 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.wings {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hx-wings 0.35s ease-in-out infinite alternate;
+}
+.steam {
+  animation: hx-steam 2.4s ease-out infinite;
+}
+.spin {
+  transform-box: view-box;
+  transform-origin: var(--o, center);
+  animation: hx-spin 20s linear infinite;
+}
+.cloud {
+  animation: hx-cloud 26s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+.kite {
+  animation: hx-kite 5s ease-in-out infinite;
+}
+.badge {
+  font-family: var(--nx-font-display);
+  font-size: 22px;
+  font-weight: 800;
+  fill: #92400e;
+}
+.mug {
+  font-size: 9px;
+  font-weight: 800;
+  fill: #0b3fd9;
+}
+
+@keyframes hx-twinkle {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hx-fall {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--x, 0), 220px);
+  }
+}
+@keyframes hx-sleigh {
+  from {
+    transform: translate(-420px, 26px);
+  }
+  to {
+    transform: translate(260px, -18px);
+  }
+}
+@keyframes hx-gallop {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes hx-smoke {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-22px);
+    opacity: 0;
+  }
+}
+@keyframes hx-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.55;
+  }
+  52% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+}
+@keyframes hx-chase {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes hx-hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(-6px);
+  }
+  80% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes hx-burst {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+@keyframes hx-toastL {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  45%,
+  55% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes hx-toastR {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  45%,
+  55% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes hx-pop {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+@keyframes hx-glow {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+@keyframes hx-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes hx-bat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(16px, -8px);
+  }
+  50% {
+    transform: translate(30px, 4px);
+  }
+  75% {
+    transform: translate(12px, 10px);
+  }
+}
+@keyframes hx-spider {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(26px);
+  }
+}
+@keyframes hx-flag {
+  from {
+    transform: skewY(-3deg) scaleX(0.97);
+  }
+  to {
+    transform: skewY(2deg) scaleX(1);
+  }
+}
+@keyframes hx-sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+@keyframes hx-floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-230px);
+    opacity: 0;
+  }
+}
+@keyframes hx-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.1);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.08);
+  }
+}
+@keyframes hx-butterfly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(24px, -14px);
+  }
+  66% {
+    transform: translate(-10px, -24px);
+  }
+}
+@keyframes hx-wings {
+  to {
+    transform: scaleX(0.35);
+  }
+}
+@keyframes hx-steam {
+  from {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+@keyframes hx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hx-cloud {
+  from {
+    transform: translateX(-140px);
+  }
+  to {
+    transform: translateX(560px);
+  }
+}
+@keyframes hx-kite {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(12px, -10px) rotate(6deg);
+  }
+}
+@keyframes hx-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .thumb * {
+    animation: none !important;
+  }
+  .floatUp {
+    opacity: 0.8;
+  }
+  .sleigh {
+    transform: translate(0, 0);
+  }
+}
+
+/* Miniatura de la galería */
+.thumb {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.thumb svg {
+  display: block;
+  width: 100%;
+  height: 168px;
+}
+
+/* Fondo de temporada (Inicio): detrás del saludo, a la derecha donde hay espacio libre, desvanecido hacia la izquierda */
+.backdrop {
+  position: absolute;
+  top: calc(var(--nx-space-6) * -1);
+  left: 0;
+  right: calc(var(--nx-space-6) * -1);
+  height: 206px;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.7;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%), linear-gradient(to bottom, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%), linear-gradient(to bottom, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.backdrop__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Animación tranquila: más lenta que en el banner */
+.backdrop * {
+  animation-duration: calc(var(--t, 8s) * 1.6) !important;
+}
+@media (max-width: 760px) {
+  .backdrop {
+    height: 170px;
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdrop * {
+    animation: none !important;
+  }
+}

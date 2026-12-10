@@ -1,3 +1,4 @@
+import { seasonById } from './calendar'
 import { Glyph } from './Glyph'
 import { useSeason } from './seasonContext'
 import styles from './Seasons.module.css'
@@ -283,14 +284,19 @@ const SCENES = {
   kids: Kids,
 }
 
-/** Ilustración de la temporada vigente (pie del menú lateral y pantalla de ingreso). */
-export function SeasonScene({ className }) {
+/**
+ * Ilustración de una temporada (pie del menú lateral, ingreso y galería de Nexoon › Temporadas).
+ * Sin `seasonId` muestra la vigente y respeta la decoración apagada y el POS; con `seasonId` siempre se dibuja.
+ */
+export function SeasonScene({ className, seasonId }) {
   const { season, decor, still } = useSeason()
+  const id = seasonId ?? season?.id
   // En el POS no se muestra: nada que distraiga al cajero
-  if (!season || !decor || still) return null
-  const Scene = SCENES[season.id]
+  if (!id || (!seasonId && (!decor || still))) return null
+  const Scene = SCENES[id]
+  const s = seasonById(id)
   return (
-    <div className={`${styles.scene} ${className ?? ''}`} role="img" aria-label={season.greeting}>
+    <div className={`${styles.scene} ${className ?? ''}`} role="img" aria-label={s?.greeting}>
       <svg viewBox="0 0 240 130" preserveAspectRatio="xMidYMax meet">
         <Scene year={new Date().getFullYear()} />
       </svg>

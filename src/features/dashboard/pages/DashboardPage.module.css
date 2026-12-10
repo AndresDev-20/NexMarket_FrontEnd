@@ -1,4 +1,6 @@
 .dashboard {
+  position: relative;
+  isolation: isolate; /* el fondo de temporada (z-index -1) queda detrás del contenido */
   display: flex;
   flex-direction: column;
 }

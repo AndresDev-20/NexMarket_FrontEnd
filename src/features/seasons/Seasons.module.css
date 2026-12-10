@@ -66,9 +66,30 @@
   margin: -9px 0 0 -9px;
   border-radius: 50%;
   filter: blur(6px);
-  opacity: 0.55;
-  animation: nx-twinkle 1.8s ease-in-out infinite alternate;
-  animation-delay: var(--d);
+  opacity: 0.25;
+  animation: nx-chase 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+.garland__glow:not([data-kind='bulb']) {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  animation-duration: 3.4s;
+}
+@keyframes nx-chase {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  20% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+  40% {
+    opacity: 0.3;
+    transform: scale(0.95);
+  }
 }
 .garland[data-still] .garland__item,
 .garland[data-still] .garland__glow {

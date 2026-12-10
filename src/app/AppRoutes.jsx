@@ -29,6 +29,8 @@ const DashboardPage = lazyPage(() => import('../features/dashboard/pages/Dashboa
 const RoadmapPage = import.meta.env.DEV ? lazyPage(() => import('../features/roadmap/pages/RoadmapPage'), 'RoadmapPage') : null
 const DesignSystemPage = lazyPage(() => import('../features/design-preview/pages/DesignSystemPage'), 'DesignSystemPage')
 const CompaniesPage = lazyPage(() => import('../features/platform/pages/CompaniesPage'), 'CompaniesPage')
+const ServerPage = lazyPage(() => import('../features/platform/pages/ServerPage'), 'ServerPage')
+const SeasonsPage = lazyPage(() => import('../features/seasons/pages/SeasonsPage'), 'SeasonsPage')
 const settings = () => import('../features/settings/pages/index.js')
 const SettingsLayout = lazyPage(settings, 'SettingsLayout')
 const CompanyPage = lazyPage(settings, 'CompanyPage')
@@ -261,6 +263,8 @@ export function AppRoutes() {
 
           <Route element={<RequireAccess rule={PLATFORM} />}>
             <Route path="plataforma/empresas" element={page(<CompaniesPage />)} />
+            <Route path="plataforma/servidor" element={page(<ServerPage />)} />
+            <Route path="plataforma/temporadas" element={page(<SeasonsPage />)} />
             <Route path="sistema-diseno" element={page(<DesignSystemPage />)} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
