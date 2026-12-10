@@ -1,0 +1,82 @@
+/* Clientes (F9) */
+.credit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-3);
+  padding: var(--nx-space-4);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-lg);
+  background: var(--nx-silver-100);
+  transition:
+    border-color var(--nx-dur-base) var(--nx-ease),
+    background var(--nx-dur-base) var(--nx-ease);
+}
+.credit--on {
+  border-color: color-mix(in srgb, var(--nx-warning) 55%, transparent);
+  background: color-mix(in srgb, var(--nx-warning) 7%, var(--nx-surface));
+}
+.credit__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nx-space-3);
+  color: var(--nx-blue-700);
+}
+.credit--on .credit__head {
+  color: #b45309;
+}
+.credit__head > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: var(--nx-text);
+}
+.credit__head small {
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-muted);
+}
+.credit__lock {
+  color: var(--nx-text-muted);
+}
+.credit__fields {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--nx-space-3);
+}
+
+/* Botones de contacto en la ficha */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--nx-border);
+  border-radius: 999px;
+  font-size: var(--nx-text-sm);
+  font-weight: var(--nx-weight-medium);
+  color: var(--nx-text);
+  text-decoration: none;
+  background: var(--nx-surface);
+  transition:
+    transform var(--nx-dur-fast) var(--nx-ease),
+    border-color var(--nx-dur-fast) var(--nx-ease);
+}
+.link:hover {
+  border-color: var(--nx-blue-500);
+  transform: translateY(-1px);
+}
+.link--wa {
+  border-color: color-mix(in srgb, #25d366 45%, transparent);
+  color: #128c4a;
+}
+
+@media (max-width: 640px) {
+  .credit__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

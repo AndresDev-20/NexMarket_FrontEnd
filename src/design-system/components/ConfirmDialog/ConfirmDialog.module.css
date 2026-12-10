@@ -1,0 +1,19 @@
+.reason {
+  width: 100%;
+  padding: 10px 12px;
+  resize: vertical;
+  border: 1px solid var(--nx-border-strong);
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-surface);
+  transition:
+    border-color var(--nx-dur-fast) var(--nx-ease),
+    box-shadow var(--nx-dur-base) var(--nx-ease);
+}
+.reason:focus-visible {
+  border-color: var(--nx-primary);
+  box-shadow: var(--nx-glow);
+  border-radius: var(--nx-radius-md);
+}
+.reason[aria-invalid='true'] {
+  border-color: var(--nx-danger);
+}

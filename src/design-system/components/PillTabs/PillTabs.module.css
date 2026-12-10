@@ -1,0 +1,134 @@
+/* Contenedor fijo bajo la barra superior al hacer scroll */
+.wrap {
+  position: sticky;
+  top: calc(var(--nx-topbar-h) + 10px);
+  z-index: var(--nx-z-sticky);
+  display: flex;
+  margin-bottom: var(--nx-space-6);
+  pointer-events: none;
+}
+.bar {
+  max-width: 100%;
+  padding: 5px;
+  border-radius: var(--nx-radius-full);
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border: 1px solid rgb(201 209 221 / 0.6);
+  box-shadow:
+    0 12px 30px -16px rgb(14 40 110 / 0.35),
+    0 1px 2px rgb(14 22 38 / 0.06);
+  pointer-events: auto;
+}
+/* Desvanecido solo del lado donde hay más pestañas ocultas */
+.bar--start .list {
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px);
+}
+.bar--end .list {
+  mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent 100%);
+}
+.bar--start.bar--end .list {
+  mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+}
+.list {
+  display: flex;
+  border-radius: var(--nx-radius-full);
+  gap: 2px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.list::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: var(--nx-radius-full);
+  font-size: var(--nx-text-sm);
+  font-weight: var(--nx-weight-semibold);
+  color: var(--nx-text-muted);
+  white-space: nowrap;
+  scroll-snap-align: center;
+  transition: color var(--nx-dur-fast) var(--nx-ease);
+}
+.tab:hover:not(.tab--active) {
+  color: var(--nx-text);
+}
+.tab:hover:not(.tab--active)::before {
+  opacity: 1;
+}
+/* Fondo suave al pasar el mouse (no compite con la píldora activa) */
+.tab::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--nx-surface-sunken);
+  opacity: 0;
+  transition: opacity var(--nx-dur-fast) var(--nx-ease);
+}
+.tab:focus-visible {
+  box-shadow: var(--nx-ring);
+}
+.tab--active {
+  color: #fff;
+}
+.pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nx-grad-brand);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 8px 20px -8px rgb(30 107 255 / 0.85),
+    0 0 0 3px rgb(47 123 255 / 0.12);
+}
+.tab__icon {
+  display: grid;
+  place-items: center;
+  transition: transform var(--nx-dur-base) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tab:hover .tab__icon {
+  transform: scale(1.15) rotate(-6deg);
+}
+.tab__badge {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: var(--nx-radius-full);
+  font-size: 11px;
+  text-align: center;
+  color: var(--nx-primary);
+  background: var(--nx-primary-soft);
+}
+.tab--active .tab__badge {
+  color: var(--nx-primary);
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    top: calc(var(--nx-topbar-h) + 6px);
+    margin-bottom: var(--nx-space-4);
+  }
+  .bar {
+    width: 100%;
+  }
+  .tab {
+    height: 38px;
+    padding: 0 14px 0 10px;
+    font-size: var(--nx-text-xs);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab__icon {
+    transition: none;
+  }
+}

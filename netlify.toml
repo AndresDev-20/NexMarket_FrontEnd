@@ -1,0 +1,49 @@
+# ── NexMarket · despliegue del frontend en Netlify ──────────
+# El backend vive en la VPS (Hostinger KVM 4) detrás de Nginx: https://nexmarket-api.nexoondev.io
+# Netlify hace de proxy para /api y /uploads: el navegador ve un solo origen, así la cookie de sesión
+# (SameSite=Strict, ruta /api/v1/auth) y las imágenes (/uploads/...) funcionan sin cambiar código.
+# No se define VITE_API_URL: la app usa /api/v1 por defecto.
+# Este archivo va en la raíz del repositorio del frontend (la carpeta Frontend es el repo que se conecta a Netlify).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 exige Node 20.19+ / 22.12+
+  NODE_VERSION = "22"
+
+# API → backend en la VPS
+[[redirects]]
+  from = "/api/*"
+  to = "https://nexmarket-api.nexoondev.io/api/:splat"
+  status = 200
+  force = true
+
+# Imágenes de productos y logos subidos → backend en la VPS
+[[redirects]]
+  from = "/uploads/*"
+  to = "https://nexmarket-api.nexoondev.io/uploads/:splat"
+  status = 200
+  force = true
+
+# React Router: cualquier otra ruta carga la app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Seguridad básica en las respuestas del sitio
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Archivos con hash en el nombre: caché de un año (cada versión nueva cambia el nombre)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

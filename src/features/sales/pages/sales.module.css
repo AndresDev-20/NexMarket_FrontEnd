@@ -1,0 +1,52 @@
+/* Ventas (F11) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-4);
+}
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--nx-space-3);
+  padding: 8px 12px;
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-silver-100);
+}
+.line__name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.line__name strong {
+  font-size: var(--nx-text-sm);
+}
+.line__name small {
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-muted);
+}
+.warn {
+  color: #b45309;
+}
+.strike {
+  color: var(--nx-text-muted);
+  text-decoration: line-through;
+}
+.err {
+  margin: 0;
+  font-weight: var(--nx-weight-semibold);
+  color: var(--nx-danger);
+}
+
+/* Total con el recargo de la financiera (informativo) */
+.finTotal {
+  font-size: var(--nx-text-xs);
+  font-weight: 600;
+  color: var(--fin, var(--nx-primary));
+  white-space: nowrap;
+}

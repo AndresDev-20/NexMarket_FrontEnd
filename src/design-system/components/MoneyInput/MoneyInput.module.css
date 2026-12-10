@@ -1,0 +1,9 @@
+.money__symbol {
+  font-weight: var(--nx-weight-semibold);
+  color: var(--nx-text-muted);
+}
+
+.money__control {
+  text-align: right;
+  font-weight: var(--nx-weight-semibold);
+}

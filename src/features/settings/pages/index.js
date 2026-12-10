@@ -1,0 +1,12 @@
+// Módulo de Configuración (F3): un solo bloque de carga diferida para todas sus pantallas.
+export { SettingsLayout } from './SettingsLayout'
+export { CompanyPage } from './CompanyPage'
+export { PoliciesPage } from './PoliciesPage'
+export { BranchesPage } from './BranchesPage'
+export { RegistersPage } from './RegistersPage'
+export { TaxesPage } from './TaxesPage'
+export { PaymentMethodsPage } from './PaymentMethodsPage'
+export { DenominationsPage } from './DenominationsPage'
+export { SequencesPage } from './SequencesPage'
+export { DocumentsPage } from './DocumentsPage'
+export { AccountsPage } from './AccountsPage'

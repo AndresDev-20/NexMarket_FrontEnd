@@ -1,0 +1,186 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nx-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--nx-radius-md);
+  font-weight: var(--nx-weight-semibold);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  user-select: none;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    background-color var(--nx-dur-fast) var(--nx-ease),
+    border-color var(--nx-dur-fast) var(--nx-ease),
+    color var(--nx-dur-fast) var(--nx-ease),
+    box-shadow var(--nx-dur-base) var(--nx-ease);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button:focus-visible {
+  box-shadow: var(--nx-glow);
+  border-radius: var(--nx-radius-md);
+}
+
+.button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nx-space-2);
+  transition: opacity var(--nx-dur-fast) var(--nx-ease);
+}
+
+.button__icon {
+  display: inline-flex;
+  transition: transform var(--nx-dur-base) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* El ícono reacciona al pasar el mouse: el de la izquierda gira levemente, el de la derecha avanza. */
+.button:hover:not(:disabled) .button__icon--left {
+  transform: rotate(-8deg) scale(1.12);
+}
+.button:hover:not(:disabled) .button__icon--right {
+  transform: translateX(3px);
+}
+
+.button__icon svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.button__spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.button--loading .button__content {
+  opacity: 0;
+}
+
+/* ── Tamaños ── */
+.button--sm {
+  height: 32px;
+  padding: 0 var(--nx-space-3);
+  font-size: var(--nx-text-xs);
+  border-radius: var(--nx-radius-sm);
+}
+.button--md {
+  height: 40px;
+  padding: 0 var(--nx-space-4);
+  font-size: var(--nx-text-sm);
+}
+.button--lg {
+  height: 48px;
+  padding: 0 var(--nx-space-6);
+  font-size: var(--nx-text-md);
+}
+.button--icon.button--sm {
+  width: 32px;
+  padding: 0;
+}
+.button--icon.button--md {
+  width: 40px;
+  padding: 0;
+}
+.button--icon.button--lg {
+  width: 48px;
+  padding: 0;
+}
+.button--block {
+  width: 100%;
+}
+
+/* ── Variantes ── */
+.button--primary {
+  color: var(--nx-text-inverse);
+  background: linear-gradient(135deg, var(--nx-blue-500) 0%, var(--nx-blue-600) 45%, var(--nx-blue-700) 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.22) inset,
+    0 6px 16px -6px rgb(30 107 255 / 0.6);
+  transition:
+    background-position 500ms var(--nx-ease),
+    box-shadow var(--nx-dur-base) var(--nx-ease),
+    color var(--nx-dur-fast) var(--nx-ease);
+}
+/* Brillo que recorre el botón al pasar el mouse */
+.button--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.22) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--nx-ease);
+}
+.button--primary:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.22) inset,
+    0 12px 28px -8px rgb(30 107 255 / 0.7),
+    0 0 0 4px rgb(47 123 255 / 0.12);
+}
+.button--primary:hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+.button--secondary {
+  color: var(--nx-text);
+  background: var(--nx-surface);
+  border-color: var(--nx-border-strong);
+  box-shadow: var(--nx-shadow-1);
+}
+.button--secondary:hover:not(:disabled) {
+  border-color: var(--nx-blue-300);
+  background: var(--nx-blue-50);
+  color: var(--nx-primary-hover);
+  box-shadow: 0 8px 18px -10px rgb(30 107 255 / 0.45);
+}
+
+.button--ghost {
+  color: var(--nx-text-muted);
+  background: transparent;
+}
+.button--ghost:hover:not(:disabled) {
+  color: var(--nx-text);
+  background: var(--nx-surface-sunken);
+}
+
+.button--subtle {
+  color: var(--nx-primary);
+  background: var(--nx-primary-soft);
+}
+.button--subtle:hover:not(:disabled) {
+  background: #d6e5ff;
+}
+
+.button--danger {
+  color: var(--nx-text-inverse);
+  background: var(--nx-danger);
+  box-shadow: 0 6px 16px -6px rgb(220 38 38 / 0.5);
+}
+.button--danger:hover:not(:disabled) {
+  background: #b91c1c;
+  box-shadow: 0 12px 26px -10px rgb(220 38 38 / 0.6);
+}
+.button--danger:focus-visible {
+  box-shadow: var(--nx-ring-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button__icon,
+  .button--primary {
+    transition: none;
+  }
+  .button:hover:not(:disabled) .button__icon {
+    transform: none !important;
+  }
+}

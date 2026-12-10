@@ -1,0 +1,37 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nx-space-2);
+}
+
+.field__label {
+  font-size: var(--nx-text-sm);
+  font-weight: var(--nx-weight-medium);
+  color: var(--nx-text);
+}
+
+.field__required {
+  margin-left: 2px;
+  color: var(--nx-danger);
+}
+
+.field__message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-subtle);
+}
+
+.field__message--error {
+  color: var(--nx-danger);
+  font-weight: var(--nx-weight-medium);
+}

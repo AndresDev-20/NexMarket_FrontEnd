@@ -1,0 +1,55 @@
+.toast {
+  font-family: var(--nx-font-sans);
+  border: 1px solid var(--nx-border) !important;
+  border-radius: var(--nx-radius-md) !important;
+  background: var(--nx-surface) !important;
+  box-shadow: var(--nx-shadow-3) !important;
+  color: var(--nx-text) !important;
+  padding: 14px 16px !important;
+  overflow: hidden;
+}
+/* Acento lateral por tipo */
+.toast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--nx-primary);
+}
+.toast--success::before {
+  background: var(--nx-success);
+}
+.toast--error::before {
+  background: var(--nx-danger);
+}
+.toast--warning::before {
+  background: var(--nx-warning);
+}
+.toast--info::before {
+  background: var(--nx-info);
+}
+.toast--success [data-icon] {
+  color: var(--nx-success);
+}
+.toast--error [data-icon] {
+  color: var(--nx-danger);
+}
+.toast--warning [data-icon] {
+  color: var(--nx-warning);
+}
+.toast--info [data-icon] {
+  color: var(--nx-info);
+}
+
+.toast__title {
+  font-weight: var(--nx-weight-semibold) !important;
+}
+.toast__desc {
+  color: var(--nx-text-muted) !important;
+}
+.toast__close {
+  background: var(--nx-surface) !important;
+  border-color: var(--nx-border) !important;
+}

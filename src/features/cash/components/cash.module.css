@@ -1,0 +1,414 @@
+/* Cajas (F10) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-4);
+}
+.muted {
+  margin: 0;
+  font-size: var(--nx-text-sm);
+  color: var(--nx-text-muted);
+}
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nx-space-3);
+}
+
+/* ---------------- Contador de billetes y monedas */
+.counter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-4);
+}
+.counter__group h4 {
+  margin: 0 0 var(--nx-space-2);
+  font-size: var(--nx-text-xs);
+  font-weight: var(--nx-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nx-text-muted);
+}
+.counter__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: var(--nx-space-2);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-surface);
+  transition:
+    border-color var(--nx-dur-fast) var(--nx-ease),
+    box-shadow var(--nx-dur-fast) var(--nx-ease);
+}
+.tile--on {
+  border-color: var(--nx-blue-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-blue-500) 16%, transparent);
+}
+.tile__face {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  border-radius: 7px;
+  font-family: var(--nx-font-display);
+  font-size: var(--nx-text-sm);
+  font-weight: var(--nx-weight-bold);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+.tile--coin .tile__face {
+  width: 42px;
+  margin-inline: auto;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.tile__qty {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 30px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+}
+.tile__qty button {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border: 0;
+  color: var(--nx-text);
+  background: var(--nx-silver-100);
+  cursor: pointer;
+}
+.tile__qty button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tile__qty input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  font: inherit;
+  font-weight: var(--nx-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: transparent;
+  outline: none;
+}
+.tile > small {
+  font-size: var(--nx-text-xs);
+  text-align: center;
+  color: var(--nx-text-muted);
+}
+.counter__total {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: var(--nx-radius-lg);
+  color: #fff;
+  background:
+    radial-gradient(260px 110px at 100% 0%, rgb(95 168 255 / 0.4), transparent 70%),
+    var(--nx-night-950);
+}
+.counter__total span {
+  font-size: var(--nx-text-sm);
+  color: var(--nx-silver-300);
+}
+.counter__total strong {
+  font-family: var(--nx-font-display);
+  font-size: var(--nx-text-2xl, 24px);
+}
+
+/* ---------------- Mi turno */
+.mine {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--nx-space-4);
+  overflow: hidden;
+  padding: var(--nx-space-4) var(--nx-space-5, 20px);
+  border-radius: var(--nx-radius-lg);
+  color: #fff;
+  background:
+    radial-gradient(420px 180px at 0% 0%, rgb(22 163 74 / 0.45), transparent 70%),
+    radial-gradient(320px 160px at 100% 100%, rgb(30 107 255 / 0.4), transparent 70%),
+    var(--nx-night-900);
+}
+.mine__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.12);
+}
+.mine__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mine__text small {
+  font-size: var(--nx-text-xs);
+  color: var(--nx-silver-300);
+}
+.mine__text strong {
+  font-family: var(--nx-font-display);
+  font-size: var(--nx-text-lg);
+}
+.mine__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pulse {
+  position: relative;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+.pulse::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  content: '';
+  animation: nx-pulse 1.6s ease-out infinite;
+}
+.pulse--late {
+  background: var(--nx-warning);
+}
+@keyframes nx-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* ---------------- Tablero de cajas */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--nx-space-3);
+}
+.reg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nx-space-3);
+  padding: var(--nx-space-4);
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-lg);
+  background: var(--nx-surface);
+  box-shadow: var(--nx-shadow-sm);
+}
+.reg--open {
+  border-color: color-mix(in srgb, #22c55e 45%, var(--nx-border));
+}
+.reg--late {
+  border-color: color-mix(in srgb, var(--nx-warning) 60%, var(--nx-border));
+  background: color-mix(in srgb, var(--nx-warning) 6%, var(--nx-surface));
+}
+.reg__head {
+  display: flex;
+  align-items: center;
+  gap: var(--nx-space-3);
+}
+.reg__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+}
+.reg--open .reg__icon {
+  background: linear-gradient(135deg, #15803d, #4ade80);
+}
+.reg--late .reg__icon {
+  background: linear-gradient(135deg, #b45309, #fbbf24);
+}
+.reg__name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.reg__name strong {
+  font-size: var(--nx-text-md);
+}
+.reg__name small {
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-muted);
+}
+.reg__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--nx-text-sm);
+  color: var(--nx-text-muted);
+}
+.reg__body strong {
+  color: var(--nx-text);
+}
+.reg__foot {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* ---------------- Ficha del turno */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mov {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--nx-space-3);
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--nx-border);
+}
+.mov:last-child {
+  border-bottom: 0;
+}
+.mov__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: #15803d;
+  background: color-mix(in srgb, #22c55e 14%, transparent);
+}
+.mov__icon--out {
+  color: #b91c1c;
+  background: color-mix(in srgb, var(--nx-danger) 12%, transparent);
+}
+.mov__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mov__text strong {
+  font-size: var(--nx-text-sm);
+}
+.mov__text small {
+  overflow: hidden;
+  font-size: var(--nx-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--nx-text-muted);
+}
+.amountIn {
+  font-weight: var(--nx-weight-bold);
+  color: #15803d;
+}
+.amountOut {
+  font-weight: var(--nx-weight-bold);
+  color: #b91c1c;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nx-space-2);
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-md);
+  font: inherit;
+  text-align: left;
+  background: var(--nx-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--nx-dur-fast) var(--nx-ease),
+    transform var(--nx-dur-fast) var(--nx-ease);
+}
+.choice:hover {
+  transform: translateY(-1px);
+}
+.choice--on {
+  border-color: var(--nx-blue-600);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--nx-blue-600) 15%, transparent);
+}
+.choice strong {
+  font-size: var(--nx-text-sm);
+}
+.choice small {
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-muted);
+}
+
+/* ---------------- Resultado del cierre */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--nx-space-5, 20px);
+  border-radius: var(--nx-radius-lg);
+  text-align: center;
+}
+.result--ok {
+  background: color-mix(in srgb, #22c55e 10%, var(--nx-surface));
+}
+.result--over {
+  background: color-mix(in srgb, var(--nx-blue-500) 10%, var(--nx-surface));
+}
+.result--short {
+  background: color-mix(in srgb, var(--nx-danger) 9%, var(--nx-surface));
+}
+.result small {
+  font-size: var(--nx-text-sm);
+  color: var(--nx-text-muted);
+}
+.result strong {
+  font-family: var(--nx-font-display);
+  font-size: 32px;
+}
+.methodRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 170px);
+  align-items: end;
+  gap: var(--nx-space-3);
+}
+
+@media (max-width: 640px) {
+  .mine {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .mine__actions {
+    grid-column: 1 / -1;
+  }
+  .choices,
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .counter__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,78 @@
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.bar__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--nx-text-xs);
+  font-weight: var(--nx-weight-semibold);
+  color: var(--nx-text-muted);
+}
+.bar__track {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--nx-radius-full);
+  background: var(--nx-surface-sunken);
+}
+.bar--sm .bar__track {
+  height: 6px;
+}
+.bar--md .bar__track {
+  height: 10px;
+}
+.bar--lg .bar__track {
+  height: 14px;
+}
+
+.bar__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left center;
+  overflow: hidden;
+}
+.bar__fill--brand {
+  background: var(--nx-grad-brand);
+  box-shadow: 0 0 12px rgb(47 123 255 / 0.5);
+}
+.bar__fill--success {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+}
+.bar__fill--warning {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+.bar__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: translateX(-100%);
+  animation: nx-shimmer 2.4s var(--nx-ease) infinite;
+  animation-delay: 1.2s;
+}
+
+.ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+.ring__track {
+  fill: none;
+  stroke: var(--nx-surface-sunken);
+}
+.ring__track--dark {
+  stroke: rgb(255 255 255 / 0.08);
+}
+.ring__value {
+  filter: drop-shadow(0 0 6px rgb(47 123 255 / 0.55));
+}
+.ring__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}

@@ -1,0 +1,53 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nx-space-8);
+  background:
+    radial-gradient(600px 400px at 50% 40%, rgb(30 107 255 / 0.18), transparent 70%),
+    var(--nx-night-950);
+}
+
+.splash__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.splash__halo {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(47 123 255 / 0.45), transparent 65%);
+  animation: nx-pulse-glow 1.8s var(--nx-ease) infinite;
+}
+
+.splash__bar {
+  position: relative;
+  width: 140px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--nx-radius-full);
+  background: rgb(255 255 255 / 0.08);
+}
+.splash__bar span {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: inherit;
+  background: var(--nx-grad-brand);
+  animation: splash-slide 1.1s var(--nx-ease) infinite;
+}
+
+@keyframes splash-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}

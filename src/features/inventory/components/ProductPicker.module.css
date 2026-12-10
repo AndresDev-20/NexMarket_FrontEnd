@@ -1,0 +1,105 @@
+.picker {
+  position: relative;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--nx-border-strong);
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-surface);
+  transition: border-color var(--nx-dur-fast) var(--nx-ease), box-shadow var(--nx-dur-fast) var(--nx-ease);
+}
+.field:focus-within {
+  border-color: var(--nx-primary);
+  box-shadow: var(--nx-glow);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: var(--nx-text-md);
+  background: transparent;
+  color: var(--nx-text);
+}
+.icon {
+  color: var(--nx-text-muted);
+}
+.scan {
+  color: var(--nx-primary);
+}
+.spin {
+  color: var(--nx-primary);
+  animation: nx-spin 0.8s linear infinite;
+}
+@keyframes nx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 300px;
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--nx-border);
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-surface);
+  box-shadow: var(--nx-shadow-3);
+}
+.empty {
+  padding: 12px;
+  font-size: var(--nx-text-sm);
+  color: var(--nx-text-muted);
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+.option--on {
+  background: var(--nx-primary-soft);
+}
+.option__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.option__text strong {
+  overflow: hidden;
+  font-size: var(--nx-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.option__text small {
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-muted);
+}
+.option__stock {
+  flex: none;
+  font-size: var(--nx-text-xs);
+  font-weight: var(--nx-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--nx-blue-700);
+}
+.field input:focus,
+.field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border: 0;
+}

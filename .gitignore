@@ -1,0 +1,51 @@
+# ── NexMarket · Frontend ────────────────────────────────────
+node_modules/
+
+# Variables de entorno (solo .env.example)
+.env
+.env.*
+!.env.example
+*.local
+
+# Builds, cachés y cobertura (dist/ se genera con npm run build en el servidor)
+dist/
+dist-ssr/
+build/
+coverage/
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+stats.html
+
+# Pruebas E2E (Playwright): reportes, resultados y sesiones guardadas
+playwright-report/
+blob-report/
+test-results/
+playwright/.cache/
+e2e/.auth/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temporales
+tmp/
+*.tmp
+
+# IDE / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

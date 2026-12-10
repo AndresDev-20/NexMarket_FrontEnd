@@ -1,0 +1,118 @@
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: var(--nx-weight-bold);
+  letter-spacing: 0.02em;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 8px 18px -10px rgb(14 40 110 / 0.7);
+  user-select: none;
+}
+.avatar--off {
+  color: var(--nx-silver-600);
+  background: var(--nx-silver-200);
+  box-shadow: none;
+}
+.avatar--online {
+  outline: 2px solid var(--nx-surface);
+  box-shadow:
+    0 0 0 4px rgb(22 163 74 / 0.35),
+    0 8px 18px -10px rgb(14 40 110 / 0.7);
+}
+
+/* Etiqueta de rol */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--nx-radius-full);
+  font-size: var(--nx-text-xs);
+  font-weight: var(--nx-weight-semibold);
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.pill--sm {
+  padding: 2px 8px 2px 6px;
+  font-size: 11px;
+}
+
+/* Tonos compartidos por etiqueta e ícono de rol */
+.pill--night,
+.roleIcon--night {
+  color: #fff;
+  background: linear-gradient(135deg, var(--nx-night-800), var(--nx-night-950));
+}
+.pill--night {
+  border-color: rgb(95 168 255 / 0.35);
+}
+.pill--blue {
+  color: var(--nx-blue-700);
+  background: var(--nx-blue-50);
+  border-color: var(--nx-blue-100);
+}
+.pill--amber {
+  color: #a35d05;
+  background: #fff6e6;
+  border-color: #fde3b5;
+}
+.pill--green {
+  color: #127a3a;
+  background: #eafaf0;
+  border-color: #c8efd6;
+}
+.pill--cyan {
+  color: #0b6f8f;
+  background: #e8f8fd;
+  border-color: #c3ebf7;
+}
+.pill--violet {
+  color: #5b3bc4;
+  background: #f2eeff;
+  border-color: #ddd3ff;
+}
+.pill--slate {
+  color: var(--nx-silver-700);
+  background: var(--nx-silver-100);
+  border-color: var(--nx-silver-200);
+}
+.pill--pink {
+  color: #b02a6b;
+  background: #fdeef6;
+  border-color: #f8d2e6;
+}
+
+.roleIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 30%;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 10px 20px -12px rgb(14 40 110 / 0.8);
+}
+.roleIcon--blue {
+  background: linear-gradient(135deg, var(--nx-blue-300), var(--nx-blue-700));
+}
+.roleIcon--amber {
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+}
+.roleIcon--green {
+  background: linear-gradient(135deg, #4ade80, #15803d);
+}
+.roleIcon--cyan {
+  background: linear-gradient(135deg, #38bdf8, #0e7490);
+}
+.roleIcon--violet {
+  background: linear-gradient(135deg, #a78bfa, #6d28d9);
+}
+.roleIcon--slate {
+  background: linear-gradient(135deg, var(--nx-silver-500), var(--nx-silver-700));
+}
+.roleIcon--pink {
+  background: linear-gradient(135deg, #f472b6, #be185d);
+}

@@ -1,0 +1,131 @@
+/* ============================================================================
+   NexMarket · Tokens del sistema de diseño Nexoon (CLAUDE.md §11.2, §11.4)
+   Toda decisión visual sale de aquí: los componentes no usan valores sueltos.
+   ========================================================================== */
+:root {
+  /* ── Marca ─────────────────────────────────────────────────────────────── */
+  --nx-night-950: #050a18;
+  --nx-night-900: #0a1228;
+  --nx-night-800: #121c38;
+  --nx-night-700: #1b2850;
+  --nx-blue-700: #0b3fd9;
+  --nx-blue-600: #1e6bff;
+  --nx-blue-500: #2f7bff;
+  --nx-blue-300: #5fa8ff;
+  --nx-blue-100: #e6efff;
+  --nx-blue-50: #f2f7ff;
+  --nx-silver-50: #f8fafd;
+  --nx-silver-100: #f4f7fb;
+  --nx-silver-200: #e6ebf2;
+  --nx-silver-300: #c9d1dd;
+  --nx-silver-500: #8e99aa;
+  --nx-silver-600: #6b7689;
+  --nx-silver-700: #4c576a;
+  --nx-silver-900: #1c2433;
+
+  --nx-success: #16a34a;
+  --nx-success-soft: #e8f7ee;
+  --nx-warning: #f59e0b;
+  --nx-warning-soft: #fef5e4;
+  --nx-danger: #dc2626;
+  --nx-danger-soft: #fdecec;
+  --nx-info: #0ea5e9;
+  --nx-info-soft: #e6f6fd;
+
+  /* ── Semánticos (área de trabajo clara) ────────────────────────────────── */
+  --nx-bg: var(--nx-silver-100);
+  --nx-surface: #ffffff;
+  --nx-surface-muted: var(--nx-silver-50);
+  --nx-surface-sunken: #eef2f8;
+  --nx-border: var(--nx-silver-200);
+  --nx-border-strong: var(--nx-silver-300);
+  --nx-text: #0e1626;
+  --nx-text-muted: var(--nx-silver-700);
+  --nx-text-subtle: var(--nx-silver-600);
+  --nx-text-inverse: #ffffff;
+  --nx-primary: var(--nx-blue-600);
+  --nx-primary-hover: var(--nx-blue-700);
+  --nx-primary-soft: var(--nx-blue-100);
+
+  --nx-grad-brand: linear-gradient(135deg, #0b3fd9 0%, #2f7bff 60%, #5fa8ff 100%);
+  --nx-grad-night: linear-gradient(180deg, #0a1228 0%, #050a18 100%);
+  --nx-grad-silver: linear-gradient(180deg, #ffffff 0%, #c9d1dd 100%);
+
+  /* ── Tipografía ────────────────────────────────────────────────────────── */
+  --nx-font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --nx-font-display: Montserrat, 'Inter Variable', system-ui, sans-serif;
+  --nx-text-xs: 0.75rem; /* 12 */
+  --nx-text-sm: 0.875rem; /* 14 */
+  --nx-text-md: 1rem; /* 16 */
+  --nx-text-lg: 1.25rem; /* 20 */
+  --nx-text-xl: 1.5rem; /* 24 */
+  --nx-text-2xl: 2rem; /* 32 */
+  --nx-text-3xl: 2.75rem; /* 44 · cifras protagonistas */
+  --nx-leading-tight: 1.2;
+  --nx-leading-normal: 1.5;
+  --nx-weight-regular: 400;
+  --nx-weight-medium: 500;
+  --nx-weight-semibold: 600;
+  --nx-weight-bold: 700;
+
+  /* ── Espaciado (escala de 4 px) ────────────────────────────────────────── */
+  --nx-space-1: 4px;
+  --nx-space-2: 8px;
+  --nx-space-3: 12px;
+  --nx-space-4: 16px;
+  --nx-space-5: 20px;
+  --nx-space-6: 24px;
+  --nx-space-8: 32px;
+  --nx-space-10: 40px;
+  --nx-space-12: 48px;
+  --nx-space-16: 64px;
+
+  /* ── Radios ────────────────────────────────────────────────────────────── */
+  --nx-radius-sm: 6px;
+  --nx-radius-md: 10px;
+  --nx-radius-lg: 16px;
+  --nx-radius-xl: 22px;
+  --nx-radius-full: 999px;
+
+  /* ── Sombras (3 niveles + glow de marca) ───────────────────────────────── */
+  --nx-shadow-1: 0 1px 2px rgb(14 22 38 / 0.06), 0 1px 1px rgb(14 22 38 / 0.04);
+  --nx-shadow-2: 0 4px 12px -2px rgb(14 22 38 / 0.08), 0 2px 4px -2px rgb(14 22 38 / 0.06);
+  --nx-shadow-3: 0 24px 48px -12px rgb(14 22 38 / 0.22), 0 8px 16px -8px rgb(14 22 38 / 0.12);
+  --nx-glow: 0 0 0 3px rgb(30 107 255 / 0.22), 0 0 22px rgb(47 123 255 / 0.32);
+  --nx-glow-soft: 0 0 32px rgb(47 123 255 / 0.28);
+  --nx-ring: 0 0 0 3px rgb(30 107 255 / 0.28);
+  --nx-ring-danger: 0 0 0 3px rgb(220 38 38 / 0.22);
+
+  /* ── Capas ─────────────────────────────────────────────────────────────── */
+  --nx-z-base: 0;
+  --nx-z-sticky: 100;
+  --nx-z-sidebar: 200;
+  --nx-z-topbar: 300;
+  --nx-z-overlay: 1100;
+  --nx-z-modal: 1200;
+  /* Listas, menús y popovers por encima de modales y paneles: se abren desde dentro de ellos */
+  --nx-z-dropdown: 1250;
+  --nx-z-toast: 1300;
+  --nx-z-tooltip: 1400;
+
+  /* ── Movimiento ────────────────────────────────────────────────────────── */
+  --nx-dur-fast: 120ms;
+  --nx-dur-base: 200ms;
+  --nx-dur-slow: 320ms;
+  --nx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --nx-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ── Layout ────────────────────────────────────────────────────────────── */
+  --nx-sidebar-w: 264px;
+  --nx-sidebar-w-collapsed: 76px;
+  --nx-topbar-h: 64px;
+  --nx-content-max: 1440px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nx-dur-fast: 0ms;
+    --nx-dur-base: 0ms;
+    --nx-dur-slow: 0ms;
+  }
+}

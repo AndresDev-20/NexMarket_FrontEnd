@@ -1,0 +1,64 @@
+.pin {
+  position: relative;
+  width: fit-content;
+}
+/* El input real cubre las casillas: recibe foco, teclado, pegado y lectores de pantalla. */
+.pin__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px; /* evita el zoom automático en iOS */
+}
+.pin__cells {
+  display: flex;
+  gap: 10px;
+}
+.pin__cell {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 54px;
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-surface);
+  border: 1.5px solid var(--nx-border-strong);
+  transition:
+    border-color var(--nx-dur-fast) var(--nx-ease),
+    box-shadow var(--nx-dur-fast) var(--nx-ease),
+    transform var(--nx-dur-fast) var(--nx-ease);
+}
+.pin__cell--filled {
+  border-color: var(--nx-blue-300);
+}
+.pin__cell--active {
+  border-color: var(--nx-primary);
+  box-shadow: var(--nx-glow-soft);
+  transform: translateY(-1px);
+}
+.pin__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--nx-night-900);
+}
+.pin--invalid .pin__cell {
+  border-color: var(--nx-danger);
+}
+.pin--disabled {
+  opacity: 0.55;
+}
+@media (max-width: 400px) {
+  .pin__cells {
+    gap: 6px;
+  }
+  .pin__cell {
+    width: 40px;
+    height: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin__cell {
+    transition: none;
+  }
+}

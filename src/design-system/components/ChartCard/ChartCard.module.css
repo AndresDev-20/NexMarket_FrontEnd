@@ -1,0 +1,33 @@
+.chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.tooltip {
+  min-width: 160px;
+  padding: 10px 12px;
+  border-radius: var(--nx-radius-md);
+  background: var(--nx-night-900);
+  color: var(--nx-silver-100);
+  box-shadow: var(--nx-shadow-3);
+  font-size: var(--nx-text-xs);
+}
+.tooltip__label {
+  margin-bottom: 6px;
+  color: var(--nx-silver-300);
+  font-weight: var(--nx-weight-semibold);
+}
+.tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tooltip__row strong {
+  margin-left: auto;
+}
+.tooltip__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
