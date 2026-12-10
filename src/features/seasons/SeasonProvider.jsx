@@ -4,7 +4,7 @@ import { prefs } from '../../lib/session'
 import { useAuth } from '../auth/AuthContext'
 import { useSeasonConfig } from './api'
 import { seasonById, seasonFor } from './calendar'
-import { playMelody } from './player'
+import { isPlaying, playMelody } from './player'
 import { SeasonContext } from './seasonContext'
 
 const today = () => new Date().toLocaleDateString('en-CA')
@@ -74,9 +74,11 @@ export function SeasonProvider({ children }) {
     const key = `${season.id}:${today()}`
     if (prefs.get('season.played') === key) return undefined
     const onFirst = () => {
+      cleanup()
+      // Se revisa en el momento del clic: la bienvenida pudo tocarla ya (y ese clic es el que la salta)
+      if (prefs.get('season.played') === key || isPlaying()) return
       prefs.set('season.played', key)
       playMelody(season.id, { trackUrl })
-      cleanup()
     }
     const cleanup = () => {
       window.removeEventListener('pointerdown', onFirst)

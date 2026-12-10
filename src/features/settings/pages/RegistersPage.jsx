@@ -1,10 +1,14 @@
 import { useId, useMemo, useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Monitor, Pencil, Plus } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { Clock, Hand, Monitor, Pencil, Plus, Zap } from 'lucide-react'
 import { Badge, Button, DataTable, EmptyState, Input, Modal, MoneyInput, Select, Switch, Tooltip } from '../../../design-system'
 import { applyServerErrors } from '../../../lib/mutations'
+import { cn } from '../../../lib/cn'
+import { formatMoney } from '../../../lib/format'
+import { hour12 } from '../../cash/labels'
 import { useAuth } from '../../auth/AuthContext'
 import { useBranches, useCompany, useRegisters, useSaveRegister } from '../api/settings.api'
 import { SettingsSection } from '../components/SettingsSection'
@@ -16,8 +20,23 @@ const schema = z.object({
   code: z.string().trim().min(1, 'El código es obligatorio.').max(10).regex(/^[A-Za-z0-9_-]+$/, 'Solo letras, números, guion o guion bajo.'),
   name: z.string().trim().min(1, 'El nombre es obligatorio.').max(80),
   isActive: z.boolean(),
-  defaultFloat: z.string(),
+  defaultFloat: z.string().refine((v) => v !== '' && !Number.isNaN(Number(v)), 'Escribe la base con la que arranca la caja.'),
+  openMode: z.enum(['manual', 'auto']),
+  opensAt: z.string(),
+  closesAt: z.string(),
+  allowReopen: z.boolean(),
+}).superRefine((v, ctx) => {
+  if (v.openMode !== 'auto') return
+  if (!v.opensAt) ctx.addIssue({ code: 'custom', path: ['opensAt'], message: 'Escribe la hora de apertura.' })
+  if (!v.closesAt) ctx.addIssue({ code: 'custom', path: ['closesAt'], message: 'Escribe la hora de cierre.' })
+  if (v.opensAt && v.closesAt && v.opensAt >= v.closesAt) ctx.addIssue({ code: 'custom', path: ['closesAt'], message: 'El cierre debe ser después de la apertura.' })
 })
+
+const MODES = [
+  { value: 'manual', icon: Hand, title: 'Manual', text: 'El cajero abre el turno contando la base y lo cierra con arqueo cuando termina.' },
+  { value: 'auto', icon: Zap, title: 'Automática', text: 'Abre sola con la base fija al entrar al punto de venta, en el horario que definas.' },
+]
+
 
 function RegisterModal({ register: reg, open, onOpenChange, branches }) {
   const formId = useId()
@@ -25,14 +44,26 @@ function RegisterModal({ register: reg, open, onOpenChange, branches }) {
   const editing = Boolean(reg)
   const { register, handleSubmit, control, setError, formState: { errors } } = useForm({
     resolver: zodResolver(schema),
-    values: { branchId: reg?.branch?.uuid ?? branches[0]?.uuid ?? '', code: reg?.code ?? '', name: reg?.name ?? '', isActive: reg?.isActive ?? true, defaultFloat: String(Number(reg?.defaultFloat ?? 0)) },
+    values: {
+      branchId: reg?.branch?.uuid ?? branches[0]?.uuid ?? '',
+      code: reg?.code ?? '',
+      name: reg?.name ?? '',
+      isActive: reg?.isActive ?? true,
+      defaultFloat: reg ? String(Number(reg.defaultFloat ?? 0)) : '',
+      openMode: reg?.openMode ?? 'manual',
+      opensAt: reg?.opensAt ?? '07:00',
+      closesAt: reg?.closesAt ?? '21:00',
+      allowReopen: reg?.allowReopen ?? false,
+    },
   })
+  const mode = useWatch({ control, name: 'openMode' })
   const pending = create.isPending || update.isPending
 
   const onSubmit = async (v) => {
     try {
-      if (editing) await update.mutateAsync({ uuid: reg.uuid, version: reg.version, code: v.code, name: v.name, isActive: v.isActive, defaultFloat: v.defaultFloat || '0' })
-      else await create.mutateAsync({ branchId: v.branchId, code: v.code, name: v.name, defaultFloat: v.defaultFloat || '0' })
+      const schedule = v.openMode === 'auto' ? { openMode: 'auto', opensAt: v.opensAt, closesAt: v.closesAt, allowReopen: v.allowReopen } : { openMode: 'manual' }
+      if (editing) await update.mutateAsync({ uuid: reg.uuid, version: reg.version, code: v.code, name: v.name, isActive: v.isActive, defaultFloat: v.defaultFloat || '0', ...schedule })
+      else await create.mutateAsync({ branchId: v.branchId, code: v.code, name: v.name, defaultFloat: v.defaultFloat || '0', ...schedule })
       onOpenChange(false)
     } catch (err) {
       applyServerErrors(err, setError)
@@ -77,8 +108,79 @@ function RegisterModal({ register: reg, open, onOpenChange, branches }) {
         <div className={styles.grid2}>
           <Input label="Código" required placeholder="C1" error={errors.code?.message} {...register('code')} />
           <Input label="Nombre" required placeholder="Caja principal" error={errors.name?.message} {...register('name')} />
-          <Controller name="defaultFloat" control={control} render={({ field }) => <MoneyInput label="Base de apertura" hint="Se sugiere al abrir el turno (el cajero la cuenta igual)." value={field.value} onValueChange={field.onChange} />} />
+          <Controller
+            name="defaultFloat"
+            control={control}
+            render={({ field }) => (
+              <MoneyInput
+                label="Base de apertura"
+                required
+                placeholder="500.000"
+                error={errors.defaultFloat?.message}
+                hint={mode === 'auto' ? 'La caja arranca siempre con esta base.' : 'Se sugiere al abrir; el cajero la cuenta.'}
+                value={field.value}
+                onValueChange={field.onChange}
+              />
+            )}
+          />
         </div>
+        <Controller
+          name="openMode"
+          control={control}
+          render={({ field }) => (
+            <div className={styles.modes} role="radiogroup" aria-label="¿Cómo abre la caja?">
+              <span className={styles.modes__label}>¿Cómo abre la caja?</span>
+              <div className={styles.modes__grid}>
+                {MODES.map((m) => {
+                  const on = field.value === m.value
+                  const Icon = m.icon
+                  return (
+                    <button key={m.value} type="button" role="radio" aria-checked={on} className={cn(styles.mode, on && styles['mode--on'])} onClick={() => field.onChange(m.value)}>
+                      {on && <motion.span layoutId={`reg-mode-${formId}`} className={styles.mode__glow} transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                      <span className={styles.mode__icon}>
+                        <Icon size={18} />
+                      </span>
+                      <strong>{m.title}</strong>
+                      <small>{m.text}</small>
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+        />
+        <AnimatePresence initial={false}>
+          {mode === 'auto' && (
+            <motion.div
+              key="schedule"
+              className={styles.schedule}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <div className={styles.schedule__inner}>
+                <span className={styles.schedule__title}>
+                  <Clock size={15} /> Horario de la caja
+                </span>
+                <div className={styles.grid2}>
+                  <Input label="Abre a las" type="time" required error={errors.opensAt?.message} {...register('opensAt')} />
+                  <Input label="Cierra a las" type="time" required error={errors.closesAt?.message} {...register('closesAt')} />
+                </div>
+                <p className={styles.schedule__note}>
+                  A la hora de cierre la caja deja de vender y pide el arqueo: nunca se cierra sin contar la plata.
+                </p>
+                <Controller
+                  name="allowReopen"
+                  control={control}
+                  render={({ field }) => (
+                    <Switch label="Permitir reabrir después del cierre" description="Si llega un cliente tarde, el cajero reabre la caja con la base y sigue vendiendo." checked={field.value} onCheckedChange={field.onChange} />
+                  )}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         {editing && (
           <Controller
             name="isActive"
@@ -113,6 +215,26 @@ export function RegistersPage() {
       { accessorKey: 'code', header: 'Código', cell: ({ getValue }) => <span className={styles.code}>{getValue()}</span> },
       { accessorKey: 'name', header: 'Caja', cell: ({ getValue }) => <strong>{getValue()}</strong> },
       { id: 'branch', accessorFn: (r) => r.branch?.name ?? '', header: 'Sucursal' },
+      { accessorKey: 'defaultFloat', header: 'Base', meta: { align: 'right' }, cell: ({ getValue }) => <span className="nx-num">{formatMoney(getValue())}</span> },
+      {
+        id: 'mode',
+        accessorFn: (r) => r.openMode,
+        header: 'Apertura',
+        cell: ({ row: { original: r } }) =>
+          r.openMode === 'auto' ? (
+            <span className={styles.modeCell}>
+              <Badge tone="info" size="sm">
+                <Zap size={12} /> Automática
+              </Badge>
+              <small>
+                {hour12(r.opensAt)} – {hour12(r.closesAt)}
+                {r.allowReopen ? ' · reabre' : ''}
+              </small>
+            </span>
+          ) : (
+            <Badge size="sm">Manual</Badge>
+          ),
+      },
       {
         accessorKey: 'isActive',
         header: 'Estado',

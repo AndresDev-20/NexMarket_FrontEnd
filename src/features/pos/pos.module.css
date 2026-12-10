@@ -1382,6 +1382,7 @@
 
 /* ---------- Sin turno (dentro del menú) */
 .gate {
+  --pos-brand: linear-gradient(135deg, var(--nx-blue-700), var(--nx-blue-500));
   display: grid;
   place-items: center;
   min-height: min(70vh, 560px);
@@ -1421,6 +1422,175 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
+}
+
+/* ---------- Puerta de caja (cajas automáticas) */
+.gate__card--wide {
+  width: min(560px, 100%);
+  max-width: 560px;
+}
+.gate__card--closing {
+  background:
+    radial-gradient(360px 140px at 50% 0%, rgb(245 158 11 / 0.14), transparent 70%),
+    var(--nx-surface);
+}
+.gate__icon--closing {
+  background: linear-gradient(135deg, #f59e0b, #dc2626);
+  box-shadow: 0 14px 30px -14px rgb(220 38 38 / 0.8);
+  animation: gateRing 1.6s ease-in-out infinite;
+}
+.gate__icon--pulse {
+  animation: gatePulse 1.2s ease-in-out infinite;
+}
+.gate__spin {
+  color: var(--nx-blue-600);
+  animation: gateSpin 0.9s linear infinite;
+}
+.gate__note {
+  display: block;
+  margin-top: 14px;
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-muted);
+}
+.gate__error {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0 !important;
+  color: var(--nx-danger) !important;
+  font-size: var(--nx-text-sm);
+}
+.gate__registers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 20px;
+  text-align: left;
+}
+.gateReg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--nx-border);
+  border-radius: 14px;
+  background: var(--nx-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--nx-dur-fast) ease, border-color var(--nx-dur-fast) ease, box-shadow var(--nx-dur-base) ease;
+}
+.gateReg:not(:disabled):hover {
+  transform: translateY(-1px);
+  border-color: var(--nx-blue-500);
+  box-shadow: 0 10px 24px -16px rgb(30 107 255 / 0.7);
+}
+.gateReg:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(30 107 255 / 0.3);
+}
+.gateReg:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+.gateReg__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--pos-brand);
+}
+.gateReg--count .gateReg__icon {
+  background: var(--nx-silver-700);
+}
+.gateReg--reopen .gateReg__icon {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+.gateReg--busy .gateReg__icon,
+.gateReg--closed .gateReg__icon {
+  color: var(--nx-silver-700);
+  background: var(--nx-surface-sunken);
+}
+.gateReg__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.gateReg__body strong {
+  font-size: var(--nx-text-sm);
+}
+.gateReg__body small {
+  font-size: var(--nx-text-xs);
+  color: var(--nx-text-muted);
+}
+.gateReg__cta {
+  flex: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: var(--nx-text-xs);
+  font-weight: 600;
+  color: var(--nx-blue-700);
+  background: rgb(30 107 255 / 0.1);
+}
+.gateReg--reopen .gateReg__cta {
+  color: #c2410c;
+  background: rgb(245 158 11 / 0.14);
+}
+.gateReg--busy .gateReg__cta,
+.gateReg--closed .gateReg__cta {
+  color: var(--nx-text-muted);
+  background: var(--nx-surface-sunken);
+}
+@keyframes gateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gatePulse {
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 18px 40px -12px rgb(30 107 255 / 1);
+  }
+}
+@keyframes gateRing {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  10% {
+    transform: rotate(-9deg);
+  }
+  20% {
+    transform: rotate(8deg);
+  }
+  30% {
+    transform: rotate(-5deg);
+  }
+  40% {
+    transform: rotate(0);
+  }
+}
+@media (max-width: 480px) {
+  .gateReg {
+    flex-wrap: wrap;
+  }
+  .gateReg__body {
+    flex: 1 1 calc(100% - 50px);
+  }
+  .gateReg__cta {
+    margin-left: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate__icon--closing,
+  .gate__icon--pulse,
+  .gate__spin {
+    animation: none;
+  }
 }
 
 /* ---------- Venta terminada */

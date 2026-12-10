@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowLeft, Boxes, Check, ChevronDown, Clock3, Loader2, LockOpen, Minus, PauseCircle, Percent, Plus, Printer, ReceiptText, ScanBarcode, Search, ShoppingCart, Trash2, UserPlus, UserRound, X } from 'lucide-react'
+import { Boxes, Check, ChevronDown, Clock3, Loader2, Minus, PauseCircle, Percent, Plus, Printer, ReceiptText, ScanBarcode, Search, ShoppingCart, Trash2, UserPlus, UserRound, X } from 'lucide-react'
 import { AnimatedNumber, Button, ConfirmDialog, Skeleton, toast } from '../../design-system'
 import { cn } from '../../lib/cn'
 import { formatMoney } from '../../lib/format'
@@ -12,6 +11,7 @@ import { getProduct, previewSale, searchProducts, toApiLine, useHeldActions, use
 import { PaymentPanel } from './components/PaymentPanel'
 import { CustomerDialog, DoneOverlay, HeldDialog, SaleTicket } from './components/PosParts'
 import { SellerDialog } from './components/SellerDialog'
+import { SessionGate } from './components/SessionGate'
 import { paperFor, useDocTemplate } from '../documents/api/documents.api'
 import { listPrice, money, num, qtyText, stockOf, unitWord, withoutStock } from './posUtils'
 import s from './pos.module.css'
@@ -75,7 +75,6 @@ function CardHead({ icon, title, subtitle, end }) {
  */
 export function PosPage() {
   const { user, can } = useAuth()
-  const navigate = useNavigate()
   const catalog = usePosCatalog()
   const cat = catalog.data
   const storeKey = `cart.${user?.uuid ?? 'x'}`
@@ -307,27 +306,8 @@ export function PosPage() {
       </div>
     )
   }
-  if (!cat.session || cat.session.stale) {
-    return (
-      <div className={s.gate}>
-        <motion.div className={s.gate__card} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <span className={s.gate__icon}>
-            <LockOpen size={30} />
-          </span>
-          <h1>{cat.session?.stale ? 'Tu turno es de otro día' : 'Abre tu turno para vender'}</h1>
-          <p>{cat.session?.stale ? `El turno ${cat.session.number} quedó abierto desde ${cat.session.businessDate}. Ciérralo con arqueo y abre uno nuevo.` : 'Cuenta la base de tu caja en Cajas; después vuelves aquí y vendes.'}</p>
-          <div className={s.gate__actions}>
-            <Button variant="secondary" iconLeft={<ArrowLeft />} onClick={() => navigate('/')}>
-              Volver al inicio
-            </Button>
-            <Button iconLeft={<LockOpen />} onClick={() => navigate('/cajas')}>
-              Ir a Cajas
-            </Button>
-          </div>
-        </motion.div>
-      </div>
-    )
-  }
+  // Sin turno, turno de otro día u hora de cierre de la caja automática: abrir / cerrar sin salir del POS
+  if (!cat.session || cat.session.stale || cat.session.closingDue) return <SessionGate cat={cat} />
 
   const defaultList = cat.priceLists.find((x) => x.isDefault)?.uuid
   const shownLine = (l, i) => {

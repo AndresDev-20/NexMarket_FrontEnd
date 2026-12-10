@@ -24,9 +24,12 @@ export const useCashAdjustments = (status, { enabled = true } = {}) => useQuery(
 export const toLines = (counts) => Object.entries(counts).filter(([, q]) => Number(q) > 0).map(([denominationId, q]) => ({ denominationId, quantity: Number(q) }))
 
 export function useCashActions() {
-  const inv = { invalidate: [keys.all] }
+  // El POS también depende del turno (catálogo del punto de venta)
+  const inv = { invalidate: [keys.all, ['pos', 'catalog']] }
   return {
     open: useApiMutation({ ...inv, mutationFn: withKey('/cash/sessions'), success: (s) => `Turno ${s.number} abierto` }),
+    // Caja automática: abre con la base fija (o reabre fuera de horario si la caja lo permite)
+    start: useApiMutation({ ...inv, mutationFn: withKey('/cash/sessions/start'), success: (s) => (s.openMode === 'reopen' ? `Caja reabierta · turno ${s.number}` : `Caja abierta · turno ${s.number}`) }),
     movement: useApiMutation({ ...inv, mutationFn: ({ uuid, ...rest }) => withKey(`/cash/sessions/${uuid}/movements`)(rest), success: 'Movimiento registrado' }),
     count: useApiMutation({ ...inv, mutationFn: ({ uuid, ...body }) => http.post(`/cash/sessions/${uuid}/counts`, body).then(data), success: 'Arqueo guardado' }),
     close: useApiMutation({ ...inv, mutationFn: ({ uuid, ...rest }) => withKey(`/cash/sessions/${uuid}/close`)(rest), success: (s) => `Turno ${s.number} cerrado` }),

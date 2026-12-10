@@ -62,14 +62,33 @@ export const fadeOutMelody = (seconds = 0.9) => stopMelody(seconds)
 function audioContext() {
   const AC = window.AudioContext || window.webkitAudioContext
   if (!AC) return null
+  // iPhone/iPad: que la música suene aunque el teléfono esté en modo silencio (Safari 17+)
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'
+  } catch {
+    /* no soportado */
+  }
   ctx = ctx ?? new AC()
-  if (ctx.state === 'suspended') ctx.resume()
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {})
   return ctx
 }
-/** Llamar dentro de un clic/tecla (p. ej. «Ingresar») para que el navegador permita el sonido segundos después. */
-export const unlockAudio = () => {
+
+let unlocked = false
+/**
+ * Desbloquea el sonido: llamarlo de forma SÍNCRONA dentro de un clic o una tecla (p. ej. en el formulario de ingreso).
+ * Safari y varios navegadores móviles solo permiten audio si el contexto arranca y suena algo durante el gesto;
+ * por eso se reproduce un instante de silencio.
+ */
+export function unlockAudio() {
   try {
-    audioContext()
+    const ac = audioContext()
+    if (!ac || (unlocked && ac.state === 'running')) return
+    const buf = ac.createBuffer(1, 1, 22050)
+    const src = ac.createBufferSource()
+    src.buffer = buf
+    src.connect(ac.destination)
+    src.start(0)
+    if (ac.state === 'running') unlocked = true
   } catch {
     /* sin Web Audio */
   }

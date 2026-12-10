@@ -46,7 +46,6 @@ export function LoginPage() {
 
   const onSubmit = async (values) => {
     setServerError(null)
-    unlockAudio() // dentro del clic/Enter de «Ingresar»: así la bienvenida puede sonar
     try {
       const result = await login(values)
       if (!result.user?.mustChangePassword) requestWelcome()
@@ -98,7 +97,7 @@ export function LoginPage() {
             )}
           </AnimatePresence>
 
-          <form className={styles.login__form} onSubmit={handleSubmit(onSubmit)} noValidate>
+          <form className={styles.login__form} onSubmit={handleSubmit(onSubmit)} onPointerDownCapture={unlockAudio} onKeyDownCapture={unlockAudio} noValidate>
             <Input
               label="Usuario o correo"
               autoComplete="username"

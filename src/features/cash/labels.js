@@ -27,3 +27,10 @@ export const COIN_COLORS = ['#a16207', '#fde68a']
 export function countTotal(denominations, counts) {
   return (denominations ?? []).reduce((a, d) => a + num(d.value) * num(counts[d.uuid]), 0)
 }
+
+/** Hora de caja automática: '07:00' → '7:00 a. m.' */
+export const hour12 = (hm) => {
+  if (!hm) return ''
+  const [h, m] = hm.split(':').map(Number)
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a. m.' : 'p. m.'}`
+}
