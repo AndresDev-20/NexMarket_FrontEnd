@@ -6,7 +6,7 @@ import { sessionStore } from '../lib/session'
 
 // Las pantallas se cargan de forma diferida (lazy): la primera transformación de un módulo puede tardar
 // más de 1 s con la máquina cargada. Se espera hasta 5 s antes de dar por fallida una búsqueda.
-configure({ asyncUtilTimeout: 10000 })
+configure({ asyncUtilTimeout: 20000 })
 
 // En pruebas las animaciones terminan al instante (las salidas de página no bloquean la navegación).
 MotionGlobalConfig.skipAnimations = true
@@ -42,5 +42,7 @@ afterEach(() => {
   resetMockState()
   sessionStore.clear()
   window.localStorage.clear()
+  // La bandera de la bienvenida vive en sessionStorage: sin limpiarla, su ventana modal tapa la siguiente prueba
+  window.sessionStorage.clear()
 })
 afterAll(() => server.close())

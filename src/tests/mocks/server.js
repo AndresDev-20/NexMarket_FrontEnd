@@ -149,6 +149,8 @@ export const handlers = [
     state.user.supporting = false
     return HttpResponse.json({ data: session() })
   }),
+  // Temporadas: apagadas en pruebas (sin decoración ni música que cambien según la fecha del día)
+  http.get('*/api/v1/system/seasons', () => HttpResponse.json({ data: { mode: 'off', forcedSeason: null, tracks: {} } })),
   http.get('*/api/v1/system/dev-progress', ({ request }) => {
     if (!authed(request)) return err(401, 'TOKEN_INVALID', 'La sesión no es válida.')
     // Igual que el backend (decisión 04/12/2026): plataforma o Administrador general de la empresa

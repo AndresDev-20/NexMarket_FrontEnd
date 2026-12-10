@@ -34,7 +34,8 @@ describe('sesión y rutas protegidas', () => {
     renderApp('/login')
     await loginAs(USERS.admin)
     expect(await screen.findByRole('heading', { name: /, Laura$/ })).toBeInTheDocument()
-    expect(screen.getByText('Cacharrería Demo')).toBeInTheDocument()
+    // La empresa aparece en el selector de la barra superior y en el encabezado del Inicio
+    expect(screen.getAllByText('Cacharrería Demo').length).toBeGreaterThan(0)
     // Datos reales (F15 + nuevo Inicio): ventas, utilidad y resultado separados; sin ventas, estados vacíos en vez de cifras inventadas
     expect(await screen.findByText('Ventas totales')).toBeInTheDocument()
     expect(screen.getAllByText('Utilidad bruta').length).toBeGreaterThan(0)
@@ -103,12 +104,14 @@ describe('cambio de empresa (regresión)', () => {
   test('al cambiar de empresa no se envía la sucursal de la empresa anterior', async () => {
     renderApp('/login')
     await loginAs(USERS.admin)
-    await screen.findByText(/Este es el resumen de Cacharrería Demo/)
+    await screen.findByRole('button', { name: 'Cambiar de empresa' })
+    expect(screen.getAllByText('Cacharrería Demo').length).toBeGreaterThan(0)
 
     await userEvent.click(screen.getByRole('button', { name: 'Cambiar de empresa' }))
     await userEvent.click(await screen.findByRole('menuitem', { name: COMPANY_B.name }))
 
-    expect(await screen.findByText(/Este es el resumen de Miscelánea El Centro · sucursal Centro/)).toBeInTheDocument()
+    await waitFor(() => expect(screen.getAllByText(COMPANY_B.name).length).toBeGreaterThan(0))
+    expect(screen.queryByText('Cacharrería Demo')).not.toBeInTheDocument()
     // La última llamada a /auth/me (ya con el token de B) no llevó la sucursal "Principal" de A
     await waitFor(() => expect(mockState.lastBranchHeaders.at(-1)).toBeNull())
     expect(screen.queryByText('No se pudo cambiar de empresa')).not.toBeInTheDocument()

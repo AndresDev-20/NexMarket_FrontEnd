@@ -39,6 +39,9 @@ export default defineConfig({
     css: true,
     restoreMocks: true,
     // Cada prueba de flujo hace un ingreso completo y carga pantallas diferidas: 5 s se queda corto con la máquina cargada.
-    testTimeout: 20000,
+    testTimeout: 45000,
+    // Los archivos de flujo cargan pantallas diferidas pesadas: en paralelo se ahogan entre sí y fallan por tiempo.
+    // Uno tras otro el resultado es estable (decisión 10/12/2026, prueba completa del sistema).
+    fileParallelism: false,
   },
 })
