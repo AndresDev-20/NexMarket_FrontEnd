@@ -81,7 +81,12 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onCloseMobil
         <div className={styles.sidebar__circuit} aria-hidden="true" />
 
         <div className={styles.sidebar__brand}>
-          {collapsed ? <Logo variant="mark" height={34} /> : <Logo variant="horizontal-dark" height={30} />}
+          {/* Decisión del usuario (10/12/2026): el logotipo abre el sistema en otra pestaña (p. ej. consultar sin dejar el POS) */}
+          <Tooltip content="Abrir NexMarket en otra pestaña" side="right">
+            <a className={styles.sidebar__logo} href="/" target="_blank" rel="noopener" aria-label="Abrir NexMarket en otra pestaña">
+              {collapsed ? <Logo variant="mark" height={34} alt="" /> : <Logo variant="horizontal-dark" height={30} alt="" />}
+            </a>
+          </Tooltip>
           <button type="button" className={styles.sidebar__closeMobile} onClick={onCloseMobile} aria-label="Cerrar menú">
             <X size={18} />
           </button>

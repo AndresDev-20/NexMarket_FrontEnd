@@ -382,3 +382,33 @@
     animation: none;
   }
 }
+
+/* Logotipo como enlace: abre el sistema en otra pestaña */
+.sidebar__logo {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--nx-radius-sm, 6px);
+  padding: 2px;
+  margin: -2px;
+  cursor: pointer;
+  transition: transform var(--nx-dur-base, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter var(--nx-dur-base, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sidebar__logo:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 10px rgba(95, 168, 255, 0.55));
+}
+.sidebar__logo:active {
+  transform: scale(0.98);
+}
+.sidebar__logo:focus-visible {
+  outline: 2px solid var(--nx-blue-300, #5fa8ff);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar__logo,
+  .sidebar__logo:hover {
+    transition: none;
+    transform: none;
+  }
+}
