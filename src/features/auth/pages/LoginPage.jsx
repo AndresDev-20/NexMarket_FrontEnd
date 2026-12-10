@@ -12,6 +12,8 @@ import { toApiError } from '../../../lib/http'
 import { useAuth } from '../AuthContext'
 import { BrandPanel } from '../components/BrandPanel'
 import { Garland } from '../../seasons/Garland'
+import { unlockAudio } from '../../seasons/player'
+import { requestWelcome } from '../../seasons/welcome'
 import styles from './LoginPage.module.css'
 
 const schema = z.object({
@@ -44,8 +46,10 @@ export function LoginPage() {
 
   const onSubmit = async (values) => {
     setServerError(null)
+    unlockAudio() // dentro del clic/Enter de «Ingresar»: así la bienvenida puede sonar
     try {
       const result = await login(values)
+      if (!result.user?.mustChangePassword) requestWelcome()
       const to = result.user?.mustChangePassword ? '/cambiar-clave' : (location.state?.from?.pathname ?? '/')
       navigate(to, { replace: true })
     } catch (err) {

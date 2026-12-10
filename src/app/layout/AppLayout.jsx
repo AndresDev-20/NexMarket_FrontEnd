@@ -10,6 +10,7 @@ import { CommandPalette } from './CommandPalette'
 import { SupportBanner } from './SupportBanner'
 import { OrdersWatcher } from './OrdersWatcher'
 import { Particles } from '../../features/seasons/Particles'
+import { WelcomeIntro } from '../../features/seasons/WelcomeIntro'
 import styles from './AppLayout.module.css'
 
 export function AppLayout() {
@@ -69,6 +70,7 @@ function Shell() {
         </main>
       </div>
       <Particles />
+      <WelcomeIntro />
       {can({ permission: 'orders.charge' }) && <OrdersWatcher />}
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
     </div>

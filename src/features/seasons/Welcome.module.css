@@ -1,0 +1,166 @@
+/* Bienvenida al iniciar sesión: capa a pantalla completa con un cuadro central de cristal. */
+.overlay {
+  --a: var(--nx-blue-600);
+  --b: var(--nx-blue-300);
+  position: fixed;
+  inset: 0;
+  z-index: var(--nx-z-toast);
+  display: grid;
+  place-items: center;
+  padding: var(--nx-space-4);
+  background: rgba(5, 10, 24, 0.72);
+  backdrop-filter: blur(10px) saturate(1.2);
+  cursor: pointer;
+}
+.overlay[data-scene='christmas'] { --a: #dc2626; --b: #16a34a; }
+.overlay[data-scene='halloween'] { --a: #7c3aed; --b: #22c55e; background: rgba(2, 1, 6, 0.86); }
+.overlay[data-scene='newyear'] { --a: #f5c542; --b: #5fa8ff; }
+.overlay[data-scene='valentine'],
+.overlay[data-scene='friendship'] { --a: #e11d48; --b: #fb7185; }
+.overlay[data-scene='mother'] { --a: #ec4899; --b: #c084fc; }
+.overlay[data-scene='father'] { --a: #1e6bff; --b: #f5c542; }
+.overlay[data-scene='kids'] { --a: #f59e0b; --b: #3b82f6; }
+.overlay[data-scene='independence'] { --a: #fcd116; --b: #ce1126; }
+
+.overlay__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 30% 30%, color-mix(in srgb, var(--a) 40%, transparent), transparent 70%),
+    radial-gradient(40% 50% at 72% 70%, color-mix(in srgb, var(--b) 35%, transparent), transparent 70%);
+  animation: aurora 6s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  from { transform: translate(-3%, -2%) scale(1); }
+  to { transform: translate(3%, 2%) scale(1.08); }
+}
+
+.card {
+  position: relative;
+  width: min(560px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border-radius: 26px;
+  color: #fff;
+  background: linear-gradient(170deg, rgba(18, 28, 56, 0.92), rgba(5, 10, 24, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--a) 30%, transparent),
+    0 30px 80px -20px color-mix(in srgb, var(--a) 55%, transparent),
+    0 20px 50px -20px rgba(0, 0, 0, 0.7);
+}
+.card::before {
+  /* borde de luz que recorre el cuadro */
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent 0 70%, var(--a), var(--b), transparent);
+  animation: ring 3s linear infinite;
+  opacity: 0.8;
+}
+@keyframes ring {
+  to { transform: rotate(360deg); }
+}
+.scene {
+  aspect-ratio: 400 / 240;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--nx-space-5) var(--nx-space-5) var(--nx-space-4);
+  text-align: center;
+}
+.kicker {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--nx-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--a) 70%, transparent), color-mix(in srgb, var(--b) 70%, transparent));
+}
+.title {
+  margin: 4px 0 0;
+  font-family: var(--nx-font-display);
+  font-size: clamp(1.5rem, 4.6vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-shadow: 0 0 22px color-mix(in srgb, var(--a) 70%, transparent);
+}
+.title span {
+  display: inline-block;
+  margin: 0 0.13em;
+}
+.sub {
+  margin: 0;
+  font-size: var(--nx-text-md);
+  font-weight: 600;
+  color: var(--nx-silver-100);
+}
+.message {
+  margin: 0;
+  max-width: 42ch;
+  font-size: var(--nx-text-sm);
+  color: var(--nx-silver-300);
+}
+.progress {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.progress span {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--a), var(--b));
+  animation: progress linear both;
+}
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hint {
+  display: block;
+  padding: 8px 12px 12px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--nx-silver-500);
+}
+
+/* Halloween: más oscuro y con un titileo verde inquietante */
+.overlay[data-scene='halloween'] .card {
+  background: linear-gradient(170deg, rgba(20, 6, 34, 0.95), rgba(3, 1, 8, 0.97));
+}
+.overlay[data-scene='halloween'] .title {
+  color: #c6ffd9;
+  text-shadow: 0 0 10px #22c55e, 0 0 32px #7c3aed;
+  animation: flicker 2.2s linear 1.2s infinite;
+}
+@keyframes flicker {
+  0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+  20%, 63% { opacity: 0.35; }
+}
+
+@media (max-width: 480px) {
+  .card {
+    border-radius: 20px;
+  }
+  .body {
+    padding: var(--nx-space-4) var(--nx-space-4) var(--nx-space-3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay__glow,
+  .card::before,
+  .overlay[data-scene='halloween'] .title {
+    animation: none;
+  }
+}

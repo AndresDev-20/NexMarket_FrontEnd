@@ -48,12 +48,31 @@ const playingId = () => current?.id ?? null
 export const usePlaying = () => useSyncExternalStore(subscribe, playingId, () => null)
 export const isPlaying = () => Boolean(current)
 
-export function stopMelody() {
+export function stopMelody(fade = 0.25) {
   if (!current) return
   const c = current
   current = null
-  c.stop()
+  c.stop(fade)
   emit()
+}
+
+/** Desvanece lo que suena durante `seconds` y lo detiene (cierre de la animación de bienvenida). */
+export const fadeOutMelody = (seconds = 0.9) => stopMelody(seconds)
+
+function audioContext() {
+  const AC = window.AudioContext || window.webkitAudioContext
+  if (!AC) return null
+  ctx = ctx ?? new AC()
+  if (ctx.state === 'suspended') ctx.resume()
+  return ctx
+}
+/** Llamar dentro de un clic/tecla (p. ej. «Ingresar») para que el navegador permita el sonido segundos después. */
+export const unlockAudio = () => {
+  try {
+    audioContext()
+  } catch {
+    /* sin Web Audio */
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -350,9 +369,24 @@ export function playMelody(seasonId, { trackUrl, volume = 0.5 } = {}) {
   if (trackUrl) {
     const audio = new Audio(trackUrl)
     audio.volume = Math.min(1, volume * 1.2)
-    const stop = () => {
-      audio.pause()
-      audio.src = ''
+    const stop = (fade = 0) => {
+      if (!fade) {
+        audio.pause()
+        audio.src = ''
+        return
+      }
+      const from = audio.volume
+      const t0 = performance.now()
+      const tick = () => {
+        const k = Math.min(1, (performance.now() - t0) / (fade * 1000))
+        audio.volume = Math.max(0, from * (1 - k))
+        if (k < 1) requestAnimationFrame(tick)
+        else {
+          audio.pause()
+          audio.src = ''
+        }
+      }
+      requestAnimationFrame(tick)
     }
     audio.addEventListener('ended', () => current?.id === seasonId && stopMelody())
     audio.play().catch(() => current?.id === seasonId && stopMelody())
@@ -361,11 +395,8 @@ export function playMelody(seasonId, { trackUrl, volume = 0.5 } = {}) {
     return stopMelody
   }
   const song = SONGS[seasonId]
-  const AC = window.AudioContext || window.webkitAudioContext
-  if (!song || !AC) return () => {}
-  ctx = ctx ?? new AC()
-  if (ctx.state === 'suspended') ctx.resume()
-  const ac = ctx
+  const ac = song ? audioContext() : null
+  if (!ac) return () => {}
   const master = ac.createGain()
   master.gain.value = volume
   const comp = ac.createDynamicsCompressor()
@@ -390,12 +421,12 @@ export function playMelody(seasonId, { trackUrl, volume = 0.5 } = {}) {
   const sources = []
   const end = schedule(song, ac, dry, wet, sources)
   const timer = setTimeout(() => current?.id === seasonId && stopMelody(), (end - ac.currentTime + 2) * 1000)
-  const stop = () => {
+  const stop = (fade = 0.25) => {
     clearTimeout(timer)
     const now = ac.currentTime
     master.gain.cancelScheduledValues(now)
     master.gain.setValueAtTime(master.gain.value, now)
-    master.gain.linearRampToValueAtTime(0.0001, now + 0.25)
+    master.gain.linearRampToValueAtTime(0.0001, now + fade)
     setTimeout(() => {
       for (const s of sources) {
         try {
@@ -405,7 +436,7 @@ export function playMelody(seasonId, { trackUrl, volume = 0.5 } = {}) {
         }
       }
       master.disconnect()
-    }, 300)
+    }, fade * 1000 + 60)
   }
   current = { id: seasonId, stop }
   emit()
@@ -417,4 +448,51 @@ export function songLength(seasonId) {
   const song = SONGS[seasonId]
   if (!song) return 0
   return Math.round(song.sections.reduce((a, s) => a + (parse(s.lead).reduce((x, [, b]) => x + b, 0) * 60) / s.bpm, 0))
+}
+
+/**
+ * Sonido de marca NexMarket (~2,5 s) para la bienvenida fuera de temporada: «bip» del lector y un arpegio brillante.
+ */
+export function playBrandChime({ volume = 0.45 } = {}) {
+  stopMelody()
+  const ac = audioContext()
+  if (!ac) return
+  const master = ac.createGain()
+  master.gain.value = volume
+  master.connect(ac.destination)
+  const wet = ac.createGain()
+  wet.gain.value = 0.5
+  const verb = ac.createConvolver()
+  verb.buffer = impulse(ac, 1.6)
+  wet.connect(verb).connect(master)
+  const t = ac.currentTime + 0.05
+  const note = (f, at, d, type = 'sine', peak = 0.22) => {
+    const o = ac.createOscillator()
+    const g = ac.createGain()
+    o.type = type
+    o.frequency.value = f
+    g.gain.setValueAtTime(0.0001, at)
+    g.gain.linearRampToValueAtTime(peak, at + 0.01)
+    g.gain.exponentialRampToValueAtTime(0.0001, at + d)
+    o.connect(g)
+    g.connect(master)
+    g.connect(wet)
+    o.start(at)
+    o.stop(at + d + 0.05)
+  }
+  // «bip» del escáner (1,15 s) y arpegio mayor ascendente (2 s)
+  note(1760, t + 1.15, 0.12, 'square', 0.06)
+  ;[523.25, 659.25, 783.99, 1046.5].forEach((f, i) => note(f, t + 1.4 + i * 0.12, 1.4, 'triangle', 0.18))
+  note(1567.98, t + 1.95, 1.8, 'sine', 0.1)
+  current = {
+    id: 'nexmarket',
+    stop: (fade = 0.25) => {
+      const now = ac.currentTime
+      master.gain.cancelScheduledValues(now)
+      master.gain.setValueAtTime(master.gain.value, now)
+      master.gain.linearRampToValueAtTime(0.0001, now + fade)
+      setTimeout(() => master.disconnect(), fade * 1000 + 60)
+    },
+  }
+  emit()
 }

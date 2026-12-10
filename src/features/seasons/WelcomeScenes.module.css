@@ -1,0 +1,502 @@
+/* Escenas de bienvenida. Todas las animaciones usan solo transform y opacity. */
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---- comunes ---- */
+.twinkle {
+  animation: tw 1.8s ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes tw {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+.glowPulse {
+  animation: glow 2.4s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { opacity: 0.55; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.06); }
+}
+.burst {
+  opacity: 0;
+  animation: burst 1.3s cubic-bezier(.15, .7, .3, 1) var(--d, 0s) infinite;
+}
+@keyframes burst {
+  0% { opacity: 0; transform: scale(0.1); }
+  12% { opacity: 1; }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+.confetti {
+  opacity: 0;
+  animation: confetti var(--t, 3s) linear var(--d, 0s) infinite;
+}
+@keyframes confetti {
+  0% { opacity: 0; transform: translateY(0) rotate(0); }
+  8% { opacity: 1; }
+  100% { opacity: 0.9; transform: translateY(260px) rotate(var(--r, 360deg)); }
+}
+.window {
+  animation: win 2.6s ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes win {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+.sparkle {
+  animation: sparkle 1.4s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0); }
+  50% { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+/* ---- Navidad ---- */
+.sleigh {
+  animation: sleigh 5.4s cubic-bezier(.35, .05, .5, 1) 0.2s both;
+}
+@keyframes sleigh {
+  from { transform: translate(-130px, 40px); }
+  to { transform: translate(480px, -46px); }
+}
+.gallop {
+  animation: gallop 0.36s ease-in-out var(--d, 0s) infinite alternate;
+  transform-origin: center top;
+}
+@keyframes gallop {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+.nose {
+  animation: nose 0.7s ease-in-out infinite alternate;
+}
+@keyframes nose {
+  from { opacity: 0.6; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.25); }
+}
+.bulb {
+  opacity: 0.15;
+  animation: bulb 0.5s ease-out var(--d, 0s) forwards, blinkSoft 1.2s ease-in-out calc(var(--d, 0s) + 0.6s) infinite alternate;
+}
+@keyframes bulb {
+  from { opacity: 0.15; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+@keyframes blinkSoft {
+  from { opacity: 1; }
+  to { opacity: 0.55; }
+}
+.starSpin {
+  animation: starIn 0.8s cubic-bezier(.2, .8, .2, 1) 2.2s both, starGlow 1.4s ease-in-out 3s infinite alternate;
+}
+@keyframes starIn {
+  from { opacity: 0; transform: scale(0) rotate(-180deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes starGlow {
+  from { transform: scale(1); }
+  to { transform: scale(1.25); }
+}
+.snow {
+  opacity: 0;
+  animation: snow var(--t, 4s) linear var(--d, 0s) infinite;
+}
+@keyframes snow {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 0.95; }
+  100% { opacity: 0.8; transform: translate(var(--x, 0), 256px); }
+}
+
+/* ---- Halloween ---- */
+.flash {
+  opacity: 0;
+  animation: flash 5.5s linear both;
+}
+@keyframes flash {
+  0%, 9%, 13%, 56%, 59%, 100% { opacity: 0; }
+  10% { opacity: 0.85; }
+  11% { opacity: 0.1; }
+  12% { opacity: 0.6; }
+  57% { opacity: 0.7; }
+}
+.bolt {
+  opacity: 0;
+  animation: flash 5.5s linear both;
+}
+.cloud {
+  animation: drift 6s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(26px); }
+}
+.batFly {
+  opacity: 0;
+  animation: bat 4.2s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes bat {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 1; }
+  50% { transform: translate(220px, -26px); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(440px, 12px); }
+}
+.flap {
+  animation: flap 0.22s ease-in-out infinite alternate;
+}
+@keyframes flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.35); }
+}
+.blink {
+  opacity: 0;
+  animation: eyes 2.4s ease-in-out calc(var(--d, 0s) + 0.6s) infinite;
+}
+@keyframes eyes {
+  0%, 100% { opacity: 0; }
+  15%, 80% { opacity: 1; transform: scaleY(1); }
+  45% { transform: scaleY(0.1); }
+  50% { transform: scaleY(1); }
+}
+.smoke {
+  opacity: 0;
+  animation: smoke 2.6s ease-out var(--d, 0s) infinite;
+}
+@keyframes smoke {
+  0% { opacity: 0; transform: translateY(0) scale(0.4); }
+  25% { opacity: 0.55; }
+  100% { opacity: 0; transform: translateY(-110px) scale(2.4); }
+}
+.brew {
+  animation: brew 0.9s ease-in-out infinite alternate;
+}
+@keyframes brew {
+  from { transform: scaleX(0.96); opacity: 0.85; }
+  to { transform: scaleX(1.04); opacity: 1; }
+}
+.bubble {
+  opacity: 0;
+  animation: bubble 1.4s ease-out var(--d, 0s) infinite;
+}
+@keyframes bubble {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.4); }
+}
+.fire {
+  animation: fire 0.3s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+@keyframes fire {
+  from { transform: scaleY(0.8); }
+  to { transform: scaleY(1.2); }
+}
+.wandArm {
+  transform-origin: right top;
+  animation: cast 1.1s ease-in-out 0.3s infinite alternate;
+}
+@keyframes cast {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(5deg); }
+}
+.wandTip {
+  animation: tip 0.5s ease-in-out infinite alternate;
+}
+@keyframes tip {
+  from { opacity: 0.5; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1.8); }
+}
+.witchEye {
+  animation: tip 0.8s ease-in-out infinite alternate;
+}
+.spell {
+  opacity: 0;
+  animation: spell 1.6s ease-out var(--d, 0s) infinite;
+}
+@keyframes spell {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx, 0), -90px) scale(1.6); }
+}
+
+/* ---- Año Nuevo ---- */
+.count {
+  opacity: 0;
+  animation: count 0.55s cubic-bezier(.2, .8, .2, 1) var(--d, 0s) both;
+}
+@keyframes count {
+  0% { opacity: 0; transform: scale(2.2); }
+  25% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+.yearIn {
+  animation: yearIn 0.7s cubic-bezier(.2, .9, .3, 1.3) 1.65s both, yearGlow 1.2s ease-in-out 2.4s infinite alternate;
+}
+@keyframes yearIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes yearGlow {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* ---- Corazones ---- */
+.rise {
+  opacity: 0;
+  animation: rise var(--t, 4s) ease-in var(--d, 0s) infinite;
+}
+@keyframes rise {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--x, 0), -280px); }
+}
+.beat {
+  animation: popIn 0.7s cubic-bezier(.2, .9, .3, 1.4) 0.2s both, beat 0.9s ease-in-out 1s infinite;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.14); }
+  30% { transform: scale(0.98); }
+  45% { transform: scale(1.08); }
+}
+.arrow {
+  animation: arrow 0.6s cubic-bezier(.2, .8, .2, 1) 1s both;
+}
+@keyframes arrow {
+  from { opacity: 0; transform: translate(-160px, 50px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+.joinL {
+  animation: joinL 1.4s cubic-bezier(.3, .7, .3, 1) 0.2s both;
+}
+.joinR {
+  animation: joinR 1.4s cubic-bezier(.3, .7, .3, 1) 0.2s both;
+}
+@keyframes joinL {
+  0% { opacity: 0; transform: translateX(-150px); }
+  20% { opacity: 1; }
+  90% { opacity: 1; transform: translateX(-6px); }
+  100% { opacity: 0; transform: translateX(0) scale(0.6); }
+}
+@keyframes joinR {
+  0% { opacity: 0; transform: translateX(150px); }
+  20% { opacity: 1; }
+  90% { opacity: 1; transform: translateX(6px); }
+  100% { opacity: 0; transform: translateX(0) scale(0.6); }
+}
+.popBig {
+  animation: popIn 0.6s cubic-bezier(.2, .9, .3, 1.5) 1.55s both, beat 1s ease-in-out 2.3s infinite;
+}
+
+/* ---- Madre ---- */
+.stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s ease-out var(--d, 0s) forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+.bloom {
+  animation: bloom 0.8s cubic-bezier(.2, .9, .3, 1.3) var(--d, 0s) both, sway 2s ease-in-out calc(var(--d, 0s) + 0.8s) infinite alternate;
+}
+@keyframes bloom {
+  from { opacity: 0; transform: scale(0) rotate(-120deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes sway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+.butterfly {
+  animation: flutter 3.6s ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes flutter {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(30px, -20px); }
+  100% { transform: translate(-10px, 14px); }
+}
+.wings {
+  animation: flap 0.18s ease-in-out infinite alternate;
+}
+.petalFall {
+  opacity: 0;
+  animation: snow var(--t, 4s) linear var(--d, 0s) infinite;
+}
+
+/* ---- Padre ---- */
+.rays {
+  animation: spin 14s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.trophyUp {
+  animation: trophy 1s cubic-bezier(.2, .9, .3, 1.2) 0.2s both;
+}
+@keyframes trophy {
+  from { opacity: 0; transform: translateY(80px) scale(0.6); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.shine {
+  opacity: 0;
+  animation: shine 1.6s ease-in-out 1.2s infinite;
+}
+@keyframes shine {
+  0% { opacity: 0; transform: translateX(0) skewX(-20deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(120px) skewX(-20deg); }
+}
+
+/* ---- Niños ---- */
+.sunSpin {
+  animation: spin 8s linear infinite;
+}
+.cloudDrift {
+  animation: drift 5s ease-in-out var(--d, 0s) infinite alternate;
+}
+.kite {
+  animation: kite 1.8s ease-in-out infinite alternate;
+}
+@keyframes kite {
+  from { transform: rotate(-10deg) translate(-6px, 4px); }
+  to { transform: rotate(10deg) translate(8px, -6px); }
+}
+.balloon {
+  animation: balloon 5s ease-out var(--d, 0s) both;
+}
+@keyframes balloon {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(10px, -190px) rotate(4deg); }
+  100% { transform: translate(-6px, -260px) rotate(-3deg); }
+}
+
+/* ---- Independencia ---- */
+.flagRaise {
+  animation: raise 1.4s cubic-bezier(.2, .8, .2, 1) 0.1s both;
+}
+@keyframes raise {
+  from { transform: translateY(110px); }
+  to { transform: translateY(0); }
+}
+.flagWave {
+  transform-origin: left center;
+  animation: wave 0.9s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  from { transform: skewY(-3deg) scaleX(0.97); }
+  to { transform: skewY(3deg) scaleX(1.02); }
+}
+
+/* ---- NexMarket ---- */
+.trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s ease-out var(--d, 0s) forwards;
+}
+.node {
+  opacity: 0;
+  animation: popIn 0.35s ease-out var(--d, 0s) both, tw 1s ease-in-out calc(var(--d, 0s) + 0.4s) infinite alternate;
+}
+.logoPop {
+  animation: logo 0.8s cubic-bezier(.2, .9, .3, 1.4) 0.3s both;
+}
+@keyframes logo {
+  from { opacity: 0; transform: scale(0.2) rotate(-30deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+.product {
+  animation: product 0.7s cubic-bezier(.2, .8, .2, 1) 0.4s both;
+}
+@keyframes product {
+  from { opacity: 0; transform: translateX(150px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.scanArm {
+  animation: scan 0.5s ease-in-out 0.9s both;
+}
+@keyframes scan {
+  0% { transform: rotate(0); }
+  50% { transform: rotate(-8deg); }
+  100% { transform: rotate(0); }
+}
+.laser {
+  opacity: 0;
+  animation: laser 0.5s linear 1.1s both;
+}
+@keyframes laser {
+  0%, 100% { opacity: 0; }
+  20%, 70% { opacity: 1; }
+}
+.receipt {
+  transform-origin: center bottom;
+  animation: receipt 0.7s ease-out 1.5s both;
+}
+@keyframes receipt {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.total {
+  opacity: 0;
+  animation: popIn 0.3s ease-out 1.3s both;
+}
+.check {
+  animation: popIn 0.5s cubic-bezier(.2, .9, .3, 1.6) 1.9s both;
+}
+.coin {
+  opacity: 0;
+  animation: coin 1.2s ease-out var(--d, 0s) both;
+}
+@keyframes coin {
+  0% { opacity: 0; transform: translate(0, 0); }
+  30% { opacity: 1; transform: translate(calc(var(--x, 0) * 0.5), -30px); }
+  100% { opacity: 0; transform: translate(var(--x, 0), 10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg * {
+    animation: none !important;
+  }
+  .count,
+  .flash,
+  .bolt,
+  .laser {
+    opacity: 0 !important;
+  }
+  .batFly,
+  .burst,
+  .blink,
+  .smoke,
+  .bubble,
+  .spell,
+  .confetti,
+  .snow,
+  .rise,
+  .petalFall,
+  .coin,
+  .node,
+  .total,
+  .shine {
+    opacity: 1 !important;
+  }
+  .stem,
+  .trace {
+    stroke-dashoffset: 0 !important;
+  }
+  .sleigh {
+    transform: translate(170px, 0);
+  }
+}
